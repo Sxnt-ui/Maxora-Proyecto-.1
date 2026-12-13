@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | MAXORA</title>
+    <link rel="stylesheet" href="perfil_users_.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <a href="Home_users_maxora.html" class="logo">
+            <img src="IMAGENES/maxora_logo.png" alt="MAXORA">
+        </a>
+
+        <a href="Home_users_maxora.html" class="volver">← Volver a la tienda</a>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="titulo-pagina">
+            <h1>Mi perfil</h1>
+            <p>Administra tu información personal en MAXORA.</p>
+        </section>
+
+        <section class="perfil">
+
+            <div class="perfil-superior">
+                <div class="avatar">P</div>
+
+                <div class="informacion-usuario">
+                    <h2 id="nombrePerfil">Pepito</h2>
+                    <p id="correoPerfil">pepito@gmail.com</p>
+                    <span class="etiqueta">Cliente MAXORA</span>
+                </div>
+            </div>
+
+            <div class="separador"></div>
+
+            <form id="formularioPerfil">
+
+                <h3>Información personal</h3>
+
+                <div class="grupo-campos">
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" placeholder="Ingresa tu nombre" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" placeholder="Ingresa tu correo" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Número telefónico</label>
+                        <input type="tel" id="telefono" placeholder="Ingresa tu teléfono">
+                    </div>
+
+                    <div class="campo">
+                        <label for="direccion">Dirección</label>
+                        <input type="text" id="direccion" placeholder="Ingresa tu dirección">
+                    </div>
+
+                </div>
+
+                <div class="acciones">
+                    <button type="submit" class="guardar">Guardar cambios</button>
+                    <button type="button" id="cerrarSesion" class="cerrar-sesion">
+                        Cerrar sesión
+                    </button>
+                </div>
+
+                <p id="mensaje"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 MAXORA | Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="perfil_users.js"></script>
+
+</body>
+</html>

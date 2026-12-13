@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis favoritos | MAXORA</title>
+
+    <link rel="stylesheet" href="favoritos_maxora.css">
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="barra-superior">
+        <p>Bienvenido a MAXORA | Tus productos favoritos en un solo lugar</p>
+    </div>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <a href="Home_users_maxora.html" class="logo">
+            <img src="IMAGENES/maxora_logo.png" alt="MAXORA">
+        </a>
+
+        <div class="acciones-header">
+            <a href="perfil_users_.html">Mi cuenta</a>
+            <a href="favoritos_maxora.html" class="activo">Favoritos</a>
+            <a href="carrito_maxora.html">Carrito</a>
+        </div>
+
+    </header>
+
+    <!-- MENÚ -->
+    <nav class="menu">
+        <a href="Home_users_maxora.html">Inicio</a>
+        <a href="Home_users_maxora.html#categorias">Categorías</a>
+        <a href="Home_users_maxora.html#promociones">Promociones</a>
+        <a href="sobre_nosotros_maxora.html">Sobre nosotros</a>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+
+        <section class="encabezado-pagina">
+
+            <div>
+                <h1>Mis favoritos</h1>
+                <p>Guarda los productos que más te gustan y encuéntralos fácilmente.</p>
+            </div>
+
+            <a href="Home_users_maxora.html" class="volver">
+                ← Volver al inicio
+            </a>
+
+        </section>
+
+        <!-- CONTADOR -->
+        <div class="informacion-favoritos">
+            <h2>Productos guardados</h2>
+            <p id="cantidadFavoritos">0 productos</p>
+        </div>
+
+        <!-- PRODUCTOS FAVORITOS -->
+        <section id="contenedorFavoritos" class="productos">
+
+            <!-- LOS PRODUCTOS SE CARGAN DESDE JAVASCRIPT -->
+
+        </section>
+
+        <!-- MENSAJE CUANDO NO HAY FAVORITOS -->
+        <section id="favoritosVacios" class="favoritos-vacios">
+
+            <div class="corazon-vacio">♡</div>
+
+            <h2>Aún no tienes favoritos</h2>
+
+            <p>
+                Explora nuestra tienda y guarda los productos que más te gusten.
+            </p>
+
+            <a href="Home_users_maxora.html" class="boton-explorar">
+                Explorar productos
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <div class="beneficios">
+
+            <div>
+                <span></span>
+                <h3>Envíos a todo México</h3>
+                <p>Recibe tus productos en casa.</p>
+            </div>
+
+            <div>
+                <span></span>
+                <h3>Meses sin intereses</h3>
+                <p>Opciones de pago para ti.</p>
+            </div>
+
+            <div>
+                <span></span>
+                <h3>Compras seguras</h3>
+                <p>Compra con confianza en MAXORA.</p>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 MAXORA | Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+    <!-- NOTIFICACIÓN -->
+    <div id="notificacion" class="notificacion">
+
+        <div class="icono-notificacion">✓</div>
+
+        <div class="contenido-notificacion">
+            <strong id="tituloNotificacion">Producto agregado</strong>
+            <p id="textoNotificacion"></p>
+        </div>
+
+        <button type="button" id="cerrarNotificacion">×</button>
+
+    </div>
+
+    <script src="favoritos_maxora.js"></script>
+
+</body>
+</html>

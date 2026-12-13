@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deportes | Administración MAXORA</title>
+    <link rel="stylesheet" href="deportes_admin_maxora.css">
+</head>
+<body>
+
+    <!-- BARRA DE BIENVENIDA -->
+
+    <div class="barra-bienvenida">
+        Bienvenido a MAXORA | Equípate para alcanzar tus metas
+    </div>
+
+    <!-- ENCABEZADO -->
+
+    <header class="encabezado">
+
+        <a href="home_admin_maxora.html">
+            <img src="IMAGENES/maxora_logo.png" alt="MAXORA" class="logo">
+        </a>
+
+        <div class="enlaces-usuario">
+            <a href="cuentas_maxora.html">Cuentas</a>
+            
+            
+        </div>
+
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+
+    <nav class="menu">
+        <a href="home_admin_maxora.html">Inicio</a>
+        <a href="home_admin_maxora.html#categorias">Categorías</a>
+        <a href="promociones_admin_maxora.html">Promociones</a>
+        <a href="sobre_nosotros_admin_maxora.html">Sobre nosotros</a>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main>
+
+        <!-- CARRUSEL -->
+
+        <section class="carrusel">
+
+            <div class="diapositivas">
+
+                <div class="diapositiva activa">
+                    <img src="IMAGENES/banner deportes 1.png" alt="Artículos deportivos">
+                </div>
+
+                <div class="diapositiva">
+                    <img src="IMAGENES/banner deportes 2.jpg" alt="Equipamiento deportivo">
+                </div>
+
+                <div class="diapositiva">
+                    <img src="IMAGENES/banner deportes 3.png" alt="Deportes MAXORA">
+                </div>
+
+            </div>
+
+            <button id="anterior" class="flecha anterior" aria-label="Imagen anterior">
+                &#10094;
+            </button>
+
+            <button id="siguiente" class="flecha siguiente" aria-label="Imagen siguiente">
+                &#10095;
+            </button>
+
+            <div class="indicadores">
+                <span class="punto activo" data-indice="0"></span>
+                <span class="punto" data-indice="1"></span>
+                <span class="punto" data-indice="2"></span>
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+
+        <!-- HERRAMIENTAS DEL ADMINISTRADOR -->
+        <section class="panel-admin-categoria">
+            <div class="panel-admin-titulo">
+                <div><span class="etiqueta-admin">ADMINISTRACIÓN</span><h2>Administrar deportes</h2><p>Agrega productos a esta categoría sin modificar el catálogo original.</p></div>
+                <button type="button" id="abrirFormularioProducto" class="btn-admin-agregar">+ Agregar producto</button>
+            </div>
+            <div id="formularioProductoContenedor" class="form-admin-contenedor" hidden>
+                <button type="button" id="cerrarFormularioProducto" class="cerrar-form-admin" aria-label="Cerrar">×</button>
+                <h3>Nuevo producto</h3>
+                <form id="formularioProductoAdmin">
+                    <div class="campos-admin">
+                        <label>Nombre del producto<input id="adminNombreProducto" type="text" required maxlength="100" placeholder="Nombre del producto"></label>
+                        <label>Precio regular (MXN)<input id="adminPrecioProducto" type="number" min="0.01" step="0.01" required placeholder="Ej. 2500"></label>
+                        <label>¿Activar promoción?<select id="adminTienePromocion"><option value="no">No</option><option value="si">Sí</option></select></label>
+                        <label id="campoPrecioPromo" hidden>Precio promocional (MXN)<input id="adminPrecioPromocional" type="number" min="0.01" step="0.01" placeholder="Ej. 1999"></label>
+                    </div>
+                    <p class="ayuda-admin">La imagen se mostrará con una tarjeta de reemplazo de MAXORA. Después podrás agregar una fotografía si lo necesitas.</p>
+                    <p id="mensajeProductoAdmin" class="mensaje-admin" aria-live="polite"></p>
+                    <div class="acciones-form-admin"><button type="button" id="cancelarProductoAdmin" class="btn-admin-cancelar">Cancelar</button><button type="submit" class="btn-admin-guardar">Guardar producto</button></div>
+                </form>
+            </div>
+        </section>
+        <div id="productosAdminAgregados" class="productos-admin-agregados"></div>
+
+        <section class="catalogo">
+
+            <div class="encabezado-catalogo">
+
+                <div>
+                    <h1>Deportes</h1>
+                    <p>Equípate y encuentra todo lo que necesitas para mantenerte activo.</p>
+                </div>
+
+                <a href="home_admin_maxora.html" class="volver">
+                    ← Volver a la tienda
+                </a>
+
+            </div>
+
+            <!-- PRODUCTOS GENERADOS CON JAVASCRIPT -->
+
+            <div id="productos" class="contenedor-productos"></div>
+
+        </section>
+
+    </main>
+
+    <!-- NOTIFICACIONES -->
+
+    <div id="notificacion" class="notificacion">
+
+        <div class="icono-notificacion" id="iconoNotificacion">✓</div>
+
+        <div class="contenido-notificacion">
+            <strong id="tituloNotificacion">¡Agregado a favoritos!</strong>
+            <p id="textoNotificacion"></p>
+        </div>
+
+        <button id="cerrarNotificacion" aria-label="Cerrar notificación">
+            &times;
+        </button>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="pie-pagina">
+
+        <div class="beneficios">
+
+            <div>
+                <h3>Envíos a todo México</h3>
+                <p>Recibe tus productos hasta la puerta de tu hogar.</p>
+            </div>
+
+            <div>
+                <h3>Meses sin intereses</h3>
+                <p>Disfruta de diferentes opciones de pago.</p>
+            </div>
+
+            <div>
+                <h3>Compras seguras</h3>
+                <p>Compra de manera sencilla y confiable.</p>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 MAXORA. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="deportes_maxora.js"></script>
+    <script src="deportes_admin_maxora.js"></script>
+
+</body>
+</html>

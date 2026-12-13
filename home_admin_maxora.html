@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAXORA - Administración</title>
+    <link rel="stylesheet" href="home_admin_maxora.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Envío a todo México
+        <span>|</span>
+        Meses sin intereses
+        <span>|</span>
+        Compras seguras
+    </div>
+
+    <header class="encabezado">
+
+        <div class="logo">
+            <img src="IMAGENES/maxora_logo.png" alt="Logo MAXORA">
+        </div>
+
+        <div class="buscador">
+            <input type="text" id="busqueda"
+                placeholder="Buscar productos, marcas y más..."
+                autocomplete="off">
+            <button type="button" id="botonBuscar">⌕</button>
+        </div>
+
+        <div class="opciones">
+            <a class="acceso-cuentas" href="cuentas_maxora.html">Cuentas</a>
+            <span class="identificacion-admin">Admin MAXORA</span>
+        </div>
+
+    </header>
+
+    <nav class="menu">
+        <a href="#categorias">Categorías</a>
+        <a href="promociones_admin_maxora.html">Promociones</a>
+        <a href="sobre_nosotros_admin_maxora.html">Sobre nosotros</a>
+    </nav>
+
+    <section class="banner">
+
+        <button class="flecha izquierda" id="anterior">❮</button>
+
+        <div class="contenido-banner">
+            <h1 id="tituloBanner">Renueva tu hogar con MAXORA</h1>
+            <p id="textoBanner">
+                Electrodomésticos, muebles, tecnología
+                y mucho más.
+            </p>
+            <a href="promociones_admin_maxora.html" class="boton-banner">
+                Ver promociones ❯
+            </a>
+        </div>
+
+        <button class="flecha derecha" id="siguiente">❯</button>
+
+        <div class="indicadores">
+            <span class="punto activo" data-indice="0"></span>
+            <span class="punto" data-indice="1"></span>
+            <span class="punto" data-indice="2"></span>
+        </div>
+
+    </section>
+
+    <section class="categorias" id="categorias">
+
+        <h2>Categorías</h2>
+
+        <div class="lista-categorias">
+
+            <a href="electronica_admin_maxora.html" class="categoria">
+                <span>▣</span> Electrónica
+            </a>
+
+            <a href="electrodomesticos_admin_maxora.html" class="categoria">
+                <span>▤</span> Electrodomésticos
+            </a>
+
+            <a href="movilidad_admin_maxora.html" class="categoria">
+                <span>🏍</span> Movilidad
+            </a>
+
+            <a href="muebles_admin_maxora.html" class="categoria">
+                <span>▱</span> Muebles
+            </a>
+
+            <a href="tecnologia_admin_maxora.html" class="categoria">
+                <span>▯</span> Tecnología
+            </a>
+
+            <a href="ropa_admin_maxora.html" class="categoria">
+                <span>♙</span> Ropa
+            </a>
+
+            <a href="hogar_cocina_admin_maxora.html" class="categoria">
+                <span>♨</span> Hogar y cocina
+            </a>
+
+            <a href="deportes_admin_maxora.html" class="categoria">
+                <span>⚖</span> Deportes
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="productos" id="productos">
+
+        <div class="titulo-seccion">
+            <h2>Productos destacados</h2>
+            <a href="promociones_admin_maxora.html">
+                Ver todas las promociones ❯
+            </a>
+        </div>
+
+        <div class="lista-productos">
+
+            <div class="producto">
+
+                <div class="imagen-producto">
+                    <img src="IMAGENES/Television 4k.avif"
+                        alt="Televisión">
+                </div>
+
+                <h3>Samsung Smart TV 50 pulgadas 4K UHD</h3>
+
+                <span class="etiqueta-oferta"
+                    data-etiqueta-oferta="1" hidden></span>
+
+                <p class="precio" data-precio-producto="1">
+                    $6,999.00
+                </p>
+
+                <button class="agregar-carrito"
+                    data-id="1"
+                    data-nombre="Samsung Smart TV 50 pulgadas 4K UHD"
+                    data-precio="6999"
+                    data-imagen="IMAGENES/Television 4k.avif">
+                    🛒 Agregar al carrito
+                </button>
+
+            </div>
+
+            <div class="producto">
+
+                <div class="imagen-producto">
+                    <img src="IMAGENES/Refrigerador 14 pies.avif"
+                        alt="Refrigerador">
+                </div>
+
+                <h3>Samsung Refrigerador 14 pies</h3>
+
+                <span class="etiqueta-oferta"
+                    data-etiqueta-oferta="2" hidden></span>
+
+                <p class="precio" data-precio-producto="2">
+                    $11,499.00
+                </p>
+
+                <button class="agregar-carrito"
+                    data-id="2"
+                    data-nombre="Samsung Refrigerador 14 pies"
+                    data-precio="11499"
+                    data-imagen="IMAGENES/Refrigerador 14 pies.avif">
+                    🛒 Agregar al carrito
+                </button>
+
+            </div>
+
+            <div class="producto">
+
+                <div class="imagen-producto">
+                    <img src="IMAGENES/honda cb190r.jpg"
+                        alt="Motocicleta">
+                </div>
+
+                <h3>Motocicleta Honda CB190R</h3>
+
+                <span class="etiqueta-oferta"
+                    data-etiqueta-oferta="61" hidden></span>
+
+                <p class="precio" data-precio-producto="61">
+                    $57,999.00
+                </p>
+
+                <button class="agregar-carrito"
+                    data-id="61"
+                    data-nombre="Motocicleta Honda CB190R"
+                    data-precio="57999"
+                    data-imagen="IMAGENES/honda cb190r.jpg">
+                    🛒 Agregar al carrito
+                </button>
+
+            </div>
+
+            <div class="producto">
+
+                <div class="imagen-producto">
+                    <img src="IMAGENES/Sala esquinera 3 piezas.webp"
+                        alt="Sala esquinera">
+                </div>
+
+                <h3>Sala esquinera de 3 piezas</h3>
+
+                <span class="etiqueta-oferta"
+                    data-etiqueta-oferta="4" hidden></span>
+
+                <p class="precio" data-precio-producto="4">
+                    $20,499.00
+                </p>
+
+                <button class="agregar-carrito"
+                    data-id="4"
+                    data-nombre="Sala esquinera de 3 piezas"
+                    data-precio="20499"
+                    data-imagen="IMAGENES/Sala esquinera 3 piezas.webp">
+                    🛒 Agregar al carrito
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="beneficios">
+
+        <div>
+            <h3>Envíos a todo México</h3>
+            <p>Recibe tus productos hasta tu hogar</p>
+        </div>
+
+        <div>
+            <h3>Meses sin intereses</h3>
+            <p>Facilidades de pago con tarjetas participantes</p>
+        </div>
+
+        <div>
+            <h3>Compras seguras</h3>
+            <p>Compra con confianza en MAXORA</p>
+        </div>
+
+    </footer>
+
+    <div id="notificacion" class="notificacion">
+
+        <div class="icono-notificacion">✓</div>
+
+        <div class="contenido-notificacion">
+            <strong id="tituloNotificacion">
+                ¡Producto agregado!
+            </strong>
+
+            <p id="textoNotificacion">
+                Tu producto se agregó correctamente.
+            </p>
+        </div>
+
+        <button type="button" id="cerrarNotificacion">×</button>
+
+    </div>
+
+    <script type="module" src="home_admin_maxora.js"></script>
+    
+
+
+
+</body>
+</html>

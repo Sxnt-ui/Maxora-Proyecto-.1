@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movilidad | MAXORA</title>
+    <link rel="stylesheet" href="movilidad_maxora.css">
+</head>
+<body>
+
+    <div class="barra-superior">
+        <p>Bienvenido a MAXORA | Tecnología para tu día a día</p>
+    </div>
+
+    <header class="encabezado">
+
+        <a href="Home_users_maxora.html" class="logo">
+            <img src="IMAGENES/maxora_logo.png" alt="MAXORA">
+        </a>
+
+        <div class="acciones-header">
+            <a href="perfil_users_.html">Mi cuenta</a>
+            <a href="favoritos_maxora.html">Favoritos</a>
+            <a href="carrito_maxora.html">Carrito</a>
+        </div>
+
+    </header>
+
+    <nav class="menu">
+        <a href="Home_users_maxora.html">Inicio</a>
+        <a href="Home_users_maxora.html#categorias">Categorías</a>
+        <a href="Home_users_maxora.html#promociones">Promociones</a>
+        <a href="sobre_nosotros_maxora.html">Sobre nosotros</a>
+    </nav>
+
+    <main>
+
+        <!-- CARRUSEL DE MOVILIDAD -->
+
+        <section class="carrusel">
+
+            <div class="contenedor-carrusel">
+
+                <div class="diapositiva activa">
+                    <img src="IMAGENES/banner movilidad 2.png" alt="Movilidad MAXORA">
+                </div>
+
+                <div class="diapositiva">
+                    <img src="IMAGENES/banner movilidad 1.png" alt="Vehículos y transporte">
+                </div>
+
+                <div class="diapositiva">
+                    <img src="IMAGENES/banner movilidad 3.png" alt="Opciones de movilidad">
+                </div>
+
+                <button type="button" class="flecha anterior" id="anterior">
+                    &#10094;
+                </button>
+
+                <button type="button" class="flecha siguiente" id="siguiente">
+                    &#10095;
+                </button>
+
+                <div class="indicadores">
+                    <button type="button" class="punto activo" data-indice="0"></button>
+                    <button type="button" class="punto" data-indice="1"></button>
+                    <button type="button" class="punto" data-indice="2"></button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="catalogo">
+
+            <div class="encabezado-catalogo">
+                <div>
+                    <h2>Productos de movilidad</h2>
+                    <p id="cantidadProductos">25 productos disponibles</p>
+                </div>
+
+                <a href="Home_users_maxora.html" class="volver">
+                    ← Volver a la tienda
+                </a>
+            </div>
+
+            <div id="contenedorProductos" class="productos">
+                <!-- Los productos se cargarán desde JavaScript -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="beneficios">
+            <div>
+                <span></span>
+                <h3>Envíos a todo México</h3>
+                <p>Recibe tus productos en casa.</p>
+            </div>
+
+            <div>
+                <span></span>
+                <h3>Meses sin intereses</h3>
+                <p>Opciones de pago para ti.</p>
+            </div>
+
+            <div>
+                <span></span>
+                <h3>Compras seguras</h3>
+                <p>Compra con confianza en MAXORA.</p>
+            </div>
+        </div>
+
+        <p class="copyright">
+            © 2026 MAXORA | Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <!-- NOTIFICACIÓN -->
+
+    <div id="notificacion" class="notificacion">
+
+        <div class="icono-notificacion">✓</div>
+
+        <div class="contenido-notificacion">
+            <strong>¡Agregado al carrito!</strong>
+            <p id="textoNotificacion">Tu producto se agregó correctamente.</p>
+        </div>
+
+        <button type="button" id="cerrarNotificacion">×</button>
+
+    </div>
+
+    <script src="movilidad_maxora.js"></script>
+
+</body>
+</html>

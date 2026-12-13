@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #F5F6F8;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+    display: flex;
+
+    width: 900px;
+    max-width: 95%;
+    min-height: 520px;
+
+    background-color: white;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+
+/* LADO DEL LOGO */
+
+.lado-logo {
+    width: 40%;
+
+    background-color: #0D1B3D;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    text-align: center;
+}
+
+.lado-logo h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.lado-logo h1 span {
+    color: #E63946;
+}
+
+.lado-logo p {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+
+/* FORMULARIO */
+
+.formulario {
+    width: 60%;
+
+    padding: 60px 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.formulario h2 {
+    color: #0D1B3D;
+
+    text-align: center;
+    font-size: 32px;
+
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    text-align: center;
+    color: #6B7280;
+
+    margin-bottom: 35px;
+}
+
+
+/* CAMPOS DE TEXTO */
+
+.campo {
+    display: flex;
+    align-items: center;
+
+    border: 2px solid #6B7280;
+    border-radius: 10px;
+
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+.campo img {
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+    margin-right: 12px;
+}
+
+.campo input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    font-size: 16px;
+    color: #0D1B3D;
+
+    background: transparent;
+}
+
+.campo:focus-within {
+    border-color: #E63946;
+}
+
+
+/* BOTON MOSTRAR CONTRASEÑA */
+
+#mostrar {
+    border: none;
+    background: none;
+
+    color: #E63946;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/* BOTON INICIAR SESION */
+
+.boton {
+    width: 100%;
+
+    padding: 15px;
+
+    background-color: #E63946;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.boton:hover {
+    background-color: #0D1B3D;
+}
+
+
+/* MENSAJES */
+
+#mensaje {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 650px) {
+
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .lado-logo {
+        width: 100%;
+        min-height: 150px;
+    }
+
+    .formulario {
+        width: 100%;
+        padding: 35px 25px;
+    }
+
+}

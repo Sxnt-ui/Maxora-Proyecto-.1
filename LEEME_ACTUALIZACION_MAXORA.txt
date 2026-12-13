@@ -1,0 +1,23 @@
+MAXORA - ACTUALIZACIÓN SOBRE LA VERSIÓN DEL PROYECTO (ZIP 7)
+
+Cambios incluidos:
+- Se agregó sesion_datos_maxora.js para separar los datos de favoritos y carrito por cuenta.
+- El identificador de cuenta usa idUsuarioActivo y, como respaldo, el correo de la sesión.
+- Los datos permanecen guardados al cerrar sesión y volver a entrar con la misma cuenta.
+- Se integró el script antes del JavaScript de cada página HTML para que todas las categorías, favoritos y carrito usen el mismo almacenamiento.
+- Se actualiza el cierre de sesión para limpiar los datos de sesión activa, sin borrar favoritos ni carrito.
+
+Migración:
+- La primera cuenta de cliente que abra una página que consulte favoritos o carrito recibirá los datos antiguos compartidos, si todavía existen.
+- Después de migrarlos, se eliminan las claves antiguas compartidas para evitar que otras cuentas los hereden.
+- Los productos del inventario administrativo siguen siendo globales; únicamente favoritos y carrito son individuales por cuenta.
+
+Instalación:
+1. Extrae el ZIP.
+2. Copia los archivos a la carpeta principal del proyecto.
+3. Reemplaza los archivos existentes cuando Windows lo solicite.
+4. Cierra y vuelve a iniciar Live Server.
+5. Inicia sesión con cada cuenta para comprobar que favoritos y carrito son independientes.
+
+Nota:
+Esta separación funciona en el mismo navegador y almacenamiento local. No sincroniza datos entre computadoras o navegadores distintos porque el proyecto usa localStorage y no una base de datos central.

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promociones | MAXORA</title>
+    <link rel="stylesheet" href="promociones_maxora.css">
+</head>
+<body>
+
+    <div class="barra-superior">
+        Envíos a todo México | Meses sin intereses | Compras seguras
+    </div>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <a href="Home_users_maxora.html" class="logo">
+            <img src="IMAGENES/Maxora_logo_colorido.png" alt="MAXORA">
+        </a>
+
+        <nav class="navegacion">
+            <a href="Home_users_maxora.html">Inicio</a>
+            <a href="electronica_maxora.html">Categorías</a>
+            <a href="promociones_maxora.html" class="activo">Promociones</a>
+            <a href="favoritos_maxora.html">Favoritos</a>
+            <a href="carrito_maxora.html">Carrito</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="portada-promociones">
+            <div class="portada-contenido">
+                <span class="etiqueta">OFERTAS ESPECIALES</span>
+                <h1>Promociones MAXORA</h1>
+                <p>
+                    Encuentra grandes descuentos en tus productos favoritos.
+                    ¡Aprovecha nuestras ofertas y compra al mejor precio!
+                </p>
+            </div>
+
+            <div class="decoracion-portada" aria-hidden="true">
+                <div class="circulo-descuento">
+                    <span>%</span>
+                    <strong>DESCUENTOS</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTOS EN OFERTA -->
+        <section class="seccion-productos">
+
+            <div class="titulo-seccion">
+                <div>
+                    <span class="subtitulo">OPORTUNIDADES PARA TI</span>
+                    <h2>Productos en oferta</h2>
+                    <p>Descuentos especiales en diferentes categorías.</p>
+                </div>
+
+                <span id="cantidadPromociones" class="contador-promociones">
+                    0 promociones
+                </span>
+            </div>
+
+            <div class="filtros">
+                <label for="filtroCategoria">Filtrar por categoría:</label>
+
+                <select id="filtroCategoria">
+                    <option value="todas">Todas las categorías</option>
+                    <option value="Electrónica">Electrónica</option>
+                    <option value="Electrodomésticos">Electrodomésticos</option>
+                    <option value="Movilidad">Movilidad</option>
+                    <option value="Muebles">Muebles</option>
+                    <option value="Tecnología">Tecnología</option>
+                    <option value="Ropa">Ropa</option>
+                    <option value="Hogar y cocina">Hogar y cocina</option>
+                    <option value="Deportes">Deportes</option>
+                </select>
+            </div>
+
+            <div id="contenedorPromociones" class="contenedor-productos"></div>
+
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+
+        <div class="beneficio">
+            <span class="beneficio-icono"></span>
+            <div>
+                <h3>Envíos a todo México</h3>
+                <p>Recibe tus productos hasta tu hogar.</p>
+            </div>
+        </div>
+
+        <div class="beneficio">
+            <span class="beneficio-icono"></span>
+            <div>
+                <h3>Meses sin intereses</h3>
+                <p>Facilidades de pago con tarjetas participantes.</p>
+            </div>
+        </div>
+
+        <div class="beneficio">
+            <span class="beneficio-icono"></span>
+            <div>
+                <h3>Compras seguras</h3>
+                <p>Compra con confianza en MAXORA.</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- NOTIFICACIÓN -->
+    <div id="notificacion" class="notificacion">
+        <div class="icono-notificacion">✓</div>
+
+        <div class="contenido-notificacion">
+            <strong id="tituloNotificacion">¡Producto agregado!</strong>
+            <p id="textoNotificacion"></p>
+        </div>
+
+        <button type="button" id="cerrarNotificacion" aria-label="Cerrar notificación">
+            &times;
+        </button>
+    </div>
+
+    <script src="promociones_maxora.js"></script>
+</body>
+</html>

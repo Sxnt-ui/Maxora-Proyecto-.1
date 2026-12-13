@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogar y Cocina | MAXORA</title>
+    <link rel="stylesheet" href="hogar_cocina_maxora.css">
+</head>
+<body>
+
+    <!-- BARRA DE BIENVENIDA -->
+
+    <div class="barra-bienvenida">
+        Bienvenido a MAXORA | Todo para disfrutar tu hogar
+    </div>
+
+    <!-- ENCABEZADO -->
+
+    <header class="encabezado">
+
+        <a href="Home_users_maxora.html">
+            <img src="IMAGENES/maxora_logo.png" alt="MAXORA" class="logo">
+        </a>
+
+        <div class="enlaces-usuario">
+            <a href="perfil_users_.html">Mi cuenta</a>
+            <a href="favoritos_maxora.html">Favoritos</a>
+            <a href="carrito_maxora.html">Carrito</a>
+        </div>
+
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+
+    <nav class="menu">
+        <a href="Home_users_maxora.html">Inicio</a>
+        <a href="Home_users_maxora.html#categorias">Categorías</a>
+        <a href="Home_users_maxora.html#promociones">Promociones</a>
+        <a href="sobre_nosotros_maxora.html">Sobre nosotros</a>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main>
+
+        <!-- CARRUSEL -->
+
+        <section class="carrusel">
+
+            <div class="diapositivas">
+
+                <div class="diapositiva activa">
+                    <img src="IMAGENES/banner hogar cocina 1.png" alt="Productos para el hogar">
+                </div>
+
+                <div class="diapositiva">
+                    <img src="IMAGENES/banner hogar cocina 2.png" alt="Artículos de cocina">
+                </div>
+
+                <div class="diapositiva">
+                    <img src="IMAGENES/banner hogar cocina 3.jpg" alt="Hogar y cocina MAXORA">
+                </div>
+
+            </div>
+
+            <button id="anterior" class="flecha anterior" aria-label="Imagen anterior">
+                &#10094;
+            </button>
+
+            <button id="siguiente" class="flecha siguiente" aria-label="Imagen siguiente">
+                &#10095;
+            </button>
+
+            <div class="indicadores">
+                <span class="punto activo" data-indice="0"></span>
+                <span class="punto" data-indice="1"></span>
+                <span class="punto" data-indice="2"></span>
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+
+        <section class="catalogo">
+
+            <div class="encabezado-catalogo">
+
+                <div>
+                    <h1>Hogar y cocina</h1>
+                    <p>Encuentra artículos prácticos para equipar y disfrutar tu hogar.</p>
+                </div>
+
+                <a href="Home_users_maxora.html" class="volver">
+                    ← Volver a la tienda
+                </a>
+
+            </div>
+
+            <!-- PRODUCTOS GENERADOS CON JAVASCRIPT -->
+
+            <div id="productos" class="contenedor-productos"></div>
+
+        </section>
+
+    </main>
+
+    <!-- NOTIFICACIONES -->
+
+    <div id="notificacion" class="notificacion">
+
+        <div class="icono-notificacion" id="iconoNotificacion">✓</div>
+
+        <div class="contenido-notificacion">
+            <strong id="tituloNotificacion">¡Agregado a favoritos!</strong>
+            <p id="textoNotificacion"></p>
+        </div>
+
+        <button id="cerrarNotificacion" aria-label="Cerrar notificación">
+            &times;
+        </button>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="pie-pagina">
+
+        <div class="beneficios">
+
+            <div>
+                <h3>Envíos a todo México</h3>
+                <p>Recibe tus productos hasta la puerta de tu hogar.</p>
+            </div>
+
+            <div>
+                <h3>Meses sin intereses</h3>
+                <p>Disfruta de diferentes opciones de pago.</p>
+            </div>
+
+            <div>
+                <h3>Compras seguras</h3>
+                <p>Compra de manera sencilla y confiable.</p>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 MAXORA. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="hogar_cocina_maxora.js"></script>
+
+</body>
+</html>

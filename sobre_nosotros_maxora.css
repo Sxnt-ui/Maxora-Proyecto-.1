@@ -1,0 +1,512 @@
+
+/* ======================================
+   CONFIGURACION GENERAL
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #F5F6F8;
+    color: #0D1B3D;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ======================================
+   BARRA SUPERIOR
+====================================== */
+
+.barra-superior {
+    background-color: #E63946;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.barra-superior span {
+    margin: 0 12px;
+}
+
+
+/* ======================================
+   ENCABEZADO
+====================================== */
+
+.encabezado {
+    background-color: #0D1B3D;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 7%;
+    gap: 25px;
+}
+
+.logo img {
+    width: 155px;
+    height: auto;
+    object-fit: contain;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.menu a {
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #E63946;
+}
+
+
+/* ======================================
+   PORTADA
+====================================== */
+
+.portada {
+    min-height: 380px;
+    background: linear-gradient(
+        120deg,
+        #0D1B3D,
+        #172d5b
+    );
+
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+}
+
+.contenido-portada {
+    max-width: 700px;
+    color: white;
+}
+
+.etiqueta {
+    color: #E63946;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.contenido-portada h1 {
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+.contenido-portada h1 span {
+    color: #E63946;
+}
+
+.contenido-portada p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #e1e5ee;
+    max-width: 580px;
+}
+
+.boton-portada {
+    display: inline-block;
+    margin-top: 28px;
+    background-color: #E63946;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.boton-portada:hover {
+    background-color: white;
+    color: #0D1B3D;
+    transform: translateY(-3px);
+}
+
+
+/* ======================================
+   HISTORIA
+====================================== */
+
+.historia {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 70px;
+    align-items: center;
+    padding: 85px 10%;
+    background-color: white;
+}
+
+.subtitulo {
+    color: #E63946;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.texto-historia h2 {
+    font-size: 35px;
+    margin: 15px 0 25px;
+}
+
+.texto-historia p {
+    color: #6B7280;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+
+/* ======================================
+   LOGO DE MAXORA
+====================================== */
+
+.contenedor-logo {
+    background-color: #F5F6F8;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+}
+
+.marco-logo {
+    background-color: white;
+    border-radius: 12px;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 190px;
+}
+
+.marco-logo img {
+    width: 100%;
+    max-width: 260px;
+    object-fit: contain;
+}
+
+.contenedor-logo h3 {
+    font-size: 28px;
+    margin-top: 22px;
+    letter-spacing: 3px;
+}
+
+.contenedor-logo p {
+    color: #6B7280;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* ======================================
+   MISION Y VISION
+====================================== */
+
+.mision-vision {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 75px 10%;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    border-bottom: 4px solid #E63946;
+    box-shadow: 0 5px 20px rgba(13, 27, 61, 0.06);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-7px);
+}
+
+.icono {
+    width: 48px;
+    height: 48px;
+    background-color: #0D1B3D;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.tarjeta h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    color: #6B7280;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+
+/* ======================================
+   VALORES
+====================================== */
+
+.valores {
+    background-color: white;
+    padding: 80px 10%;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-seccion h2 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.titulo-seccion p {
+    color: #6B7280;
+    font-size: 15px;
+}
+
+.lista-valores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.valor {
+    padding: 25px;
+    background-color: #F5F6F8;
+    border-radius: 10px;
+    border-top: 3px solid #E63946;
+    transition: 0.3s;
+}
+
+.valor:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(13, 27, 61, 0.08);
+}
+
+.valor span {
+    color: #E63946;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.valor h3 {
+    margin: 17px 0 12px;
+    font-size: 18px;
+}
+
+.valor p {
+    color: #6B7280;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+
+/* ======================================
+   MENSAJE FINAL
+====================================== */
+
+.mensaje-final {
+    background-color: #0D1B3D;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.mensaje-final h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.mensaje-final p {
+    color: #d8deeb;
+    font-size: 16px;
+}
+
+.boton-final {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    border-radius: 6px;
+    background-color: #E63946;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.boton-final:hover {
+    background-color: white;
+    color: #0D1B3D;
+}
+
+
+/* ======================================
+   FOOTER
+====================================== */
+
+.footer {
+    background-color: #101a30;
+    color: white;
+    padding: 45px 10% 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer-logo img {
+    width: 150px;
+    object-fit: contain;
+}
+
+.footer-logo p {
+    color: #aeb8cc;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.footer-enlaces {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-enlaces h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.footer-enlaces a {
+    color: #aeb8cc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-enlaces a:hover {
+    color: #E63946;
+}
+
+.copyright {
+    grid-column: 1 / -1;
+    border-top: 1px solid #34415a;
+    padding-top: 20px;
+    margin-top: 15px;
+    text-align: center;
+    color: #aeb8cc;
+    font-size: 13px;
+}
+
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media (max-width: 900px) {
+
+    .historia {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .lista-valores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .barra-superior {
+        font-size: 11px;
+    }
+
+    .barra-superior span {
+        margin: 0 5px;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .portada {
+        padding: 60px 7%;
+        min-height: 330px;
+    }
+
+    .contenido-portada h1 {
+        font-size: 40px;
+    }
+
+    .contenido-portada p {
+        font-size: 16px;
+    }
+
+    .historia {
+        padding: 55px 7%;
+    }
+
+    .texto-historia h2 {
+        font-size: 28px;
+    }
+
+    .mision-vision {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+    }
+
+    .valores {
+        padding: 55px 7%;
+    }
+
+    .lista-valores {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 28px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        padding: 40px 7% 20px;
+    }
+
+    .copyright {
+        grid-column: auto;
+    }
+
+}

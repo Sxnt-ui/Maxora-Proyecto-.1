@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MAXORA - Iniciar sesión</title>
+
+    <link rel="stylesheet" href="Login_maxora.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- LOGO DE LA EMPRESA -->
+
+        <div class="lado-logo">
+
+            <h1>MA<span>X</span>ORA</h1>
+
+            <p>TODO PARA TI Y TU HOGAR</p>
+
+        </div>
+
+
+        <!-- FORMULARIO DE LOGIN -->
+
+        <div class="formulario">
+
+            <h2>Iniciar sesión</h2>
+
+            <p class="descripcion">
+                Accede a tu cuenta de MAXORA
+            </p>
+
+            <form id="loginForm">
+
+                <!-- USUARIO -->
+
+                <div class="campo">
+
+                    <img src="IMAGENES/usuario_logo.png"
+                        alt="Usuario">
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        placeholder="Nombre de usuario"
+                        required>
+
+                </div>
+
+
+                <!-- CONTRASEÑA -->
+
+                <div class="campo">
+
+                    <img src="IMAGENES/contrasena_logo.png"
+                        alt="Contraseña">
+
+                    <input
+                        type="password"
+                        id="contrasena"
+                        placeholder="Contraseña"
+                        required>
+
+                    <button
+                        type="button"
+                        id="mostrar">
+                        Mostrar
+                    </button>
+
+                </div>
+
+
+                <!-- BOTON DE ACCESO -->
+
+                <button type="submit" class="boton">
+                    Iniciar sesión
+                </button>
+
+                <p id="mensaje"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+<script src="Login_maxora.js"></script>
+
+</body>
+</html>

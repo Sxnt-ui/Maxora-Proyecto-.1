@@ -1,0 +1,10 @@
+MAXORA - ACTUALIZACIÓN DE ADMINISTRACIÓN
+
+Copia y reemplaza en tu carpeta principal únicamente los archivos incluidos en este ZIP.
+No borres ni reemplaces las páginas de clientes.
+
+Incluye: versiones administrativas de las ocho categorías con sus CSS propios, notificaciones MAXORA para agregar/eliminar, acciones funcionales de favoritos/carrito para productos creados por el administrador, rutas administrativas para promociones y sobre nosotros, y correcciones de navegación del inicio de administración.
+
+La página de cuentas existente ya es la vista administrativa y conserva su nombre cuentas_maxora.html.
+
+Importante: los datos se guardan en localStorage del navegador. El proyecto es una demostración local y no sincroniza datos entre distintos navegadores o dispositivos.

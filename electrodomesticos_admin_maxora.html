@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrodomésticos | Administración MAXORA</title>
+    <link rel="stylesheet" href="electrodomesticos_admin_maxora.css">
+</head>
+<body>
+
+    <div class="barra-superior">
+        <p>Bienvenido a MAXORA | Tecnología para tu día a día</p>
+    </div>
+
+    <header class="encabezado">
+
+        <a href="home_admin_maxora.html" class="logo">
+            <img src="IMAGENES/maxora_logo.png" alt="MAXORA">
+        </a>
+
+        <div class="acciones-header"><a href="cuentas_maxora.html">Cuentas</a><span class="identificacion-admin">Admin MAXORA</span></div>
+
+    </header>
+
+    <nav class="menu">
+        <a href="home_admin_maxora.html">Inicio</a>
+        <a href="home_admin_maxora.html#categorias">Categorías</a>
+        <a href="promociones_admin_maxora.html">Promociones</a>
+        <a href="sobre_nosotros_admin_maxora.html">Sobre nosotros</a>
+    </nav>
+
+    <main>
+
+        <!-- CARRUSEL DE ELECTRODOMÉSTICOS -->
+
+        <section class="carrusel">
+
+            <div class="contenedor-carrusel">
+
+                <div class="diapositiva activa">
+                    <img src="IMAGENES/banner electrodomesticos 1.jpg" alt="Electrodomésticos MAXORA">
+                </div>
+
+                <div class="diapositiva">
+                    <img src="IMAGENES/banner electrodomesticos 2.jpg" alt="Productos para el hogar">
+                </div>
+
+                <div class="diapositiva">
+                    <img src="IMAGENES/banner electrodomesticos 3.jpg" alt="Tecnología para el hogar">
+                </div>
+
+                <button type="button" class="flecha anterior" id="anterior">
+                    &#10094;
+                </button>
+
+                <button type="button" class="flecha siguiente" id="siguiente">
+                    &#10095;
+                </button>
+
+                <div class="indicadores">
+                    <button type="button" class="punto activo" data-indice="0"></button>
+                    <button type="button" class="punto" data-indice="1"></button>
+                    <button type="button" class="punto" data-indice="2"></button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+
+        <!-- HERRAMIENTAS DEL ADMINISTRADOR -->
+        <section class="panel-admin-categoria">
+            <div class="panel-admin-titulo">
+                <div><span class="etiqueta-admin">ADMINISTRACIÓN</span><h2>Administrar electrodomésticos</h2><p>Agrega productos a esta categoría sin modificar el catálogo original.</p></div>
+                <button type="button" id="abrirFormularioProducto" class="btn-admin-agregar">+ Agregar producto</button>
+            </div>
+            <div id="formularioProductoContenedor" class="form-admin-contenedor" hidden>
+                <button type="button" id="cerrarFormularioProducto" class="cerrar-form-admin" aria-label="Cerrar">×</button>
+                <h3>Nuevo producto</h3>
+                <form id="formularioProductoAdmin">
+                    <div class="campos-admin">
+                        <label>Nombre del producto<input id="adminNombreProducto" type="text" required maxlength="100" placeholder="Nombre del producto"></label>
+                        <label>Precio regular (MXN)<input id="adminPrecioProducto" type="number" min="0.01" step="0.01" required placeholder="Ej. 2500"></label>
+                        <label>¿Activar promoción?<select id="adminTienePromocion"><option value="no">No</option><option value="si">Sí</option></select></label>
+                        <label id="campoPrecioPromo" hidden>Precio promocional (MXN)<input id="adminPrecioPromocional" type="number" min="0.01" step="0.01" placeholder="Ej. 1999"></label>
+                    </div>
+                    <p class="ayuda-admin">La imagen se mostrará con una tarjeta de reemplazo de MAXORA. Después podrás agregar una fotografía si lo necesitas.</p>
+                    <p id="mensajeProductoAdmin" class="mensaje-admin" aria-live="polite"></p>
+                    <div class="acciones-form-admin"><button type="button" id="cancelarProductoAdmin" class="btn-admin-cancelar">Cancelar</button><button type="submit" class="btn-admin-guardar">Guardar producto</button></div>
+                </form>
+            </div>
+        </section>
+        <div id="productosAdminAgregados" class="productos-admin-agregados"></div>
+
+        <section class="catalogo">
+
+            <div class="encabezado-catalogo">
+                <div>
+                    <h2>Productos de electrodomésticos</h2>
+                    <p id="cantidadProductos">25 productos disponibles</p>
+                </div>
+
+                <a href="home_admin_maxora.html" class="volver">
+                    ← Volver a la tienda
+                </a>
+            </div>
+
+            <div id="contenedorProductos" class="productos">
+                <!-- Los productos se cargarán desde JavaScript -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+        <div class="beneficios">
+            <div>
+                <span></span>
+                <h3>Envíos a todo México</h3>
+                <p>Recibe tus productos en casa.</p>
+            </div>
+
+            <div>
+                <span></span>
+                <h3>Meses sin intereses</h3>
+                <p>Opciones de pago para ti.</p>
+            </div>
+
+            <div>
+                <span></span>
+                <h3>Compras seguras</h3>
+                <p>Compra con confianza en MAXORA.</p>
+            </div>
+        </div>
+
+        <p class="copyright">
+            © 2026 MAXORA | Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <!-- NOTIFICACIÓN -->
+
+    <div id="notificacion" class="notificacion">
+        <div class="icono-notificacion">✓</div>
+
+        <div class="contenido-notificacion">
+            <strong>¡Agregado al carrito!</strong>
+            <p id="textoNotificacion">Tu producto se agregó correctamente.</p>
+        </div>
+
+        <button type="button" id="cerrarNotificacion">×</button>
+    </div>
+
+    <script src="electrodomesticos_maxora.js"></script>
+    <script src="electrodomesticos_admin_maxora.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAXORA - Mi carrito</title>
+    <link rel="stylesheet" href="carrito_maxora.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <a href="Home_users_maxora.html" class="logo">
+            <img src="IMAGENES/maxora_logo.png" alt="Logo MAXORA">
+        </a>
+
+        <a href="Home_users_maxora.html" class="volver">
+            ← Seguir comprando
+        </a>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
+
+        <div class="encabezado-pagina">
+            <h1>Mi carrito de compras</h1>
+            <p>Revisa tus productos antes de finalizar tu pedido.</p>
+        </div>
+
+        <div class="contenido-carrito">
+
+            <!-- LISTA DE PRODUCTOS -->
+            <section class="productos-carrito">
+                <div class="titulo-carrito">
+                    <h2>Productos seleccionados</h2>
+                    <span id="cantidadProductos">0 productos</span>
+                </div>
+
+                <div id="listaCarrito"></div>
+            </section>
+
+            <!-- RESUMEN -->
+            <aside class="resumen">
+                <h2>Resumen de compra</h2>
+
+                <div class="fila-resumen">
+                    <span>Productos:</span>
+                    <span id="cantidadResumen">0</span>
+                </div>
+
+                <div class="fila-resumen">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+
+                <div class="fila-resumen">
+                    <span>Envío:</span>
+                    <span>Gratis</span>
+                </div>
+
+                <hr>
+
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+
+                <button id="finalizar" class="boton-finalizar">
+                    Continuar con la compra
+                </button>
+
+                <a href="Home_users_maxora.html" class="seguir">
+                    Seguir comprando
+                </a>
+            </aside>
+        </div>
+
+        <!-- FORMULARIO DE COMPRA -->
+        <section id="seccionCompra" class="seccion-compra">
+
+            <div class="titulo-formulario">
+                <h2>Finalizar compra</h2>
+                <p>Completa tus datos para realizar el pedido.</p>
+            </div>
+
+            <form id="formularioCompra">
+
+                <!-- DATOS PERSONALES -->
+                <h3>Información del comprador</h3>
+
+                <div class="datos-compra">
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre"
+                            placeholder="Ingresa tu nombre" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo"
+                            placeholder="ejemplo@correo.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Número telefónico</label>
+                        <input type="tel" id="telefono"
+                            placeholder="Número de contacto" required>
+                    </div>
+
+                </div>
+
+                <!-- DIRECCIÓN -->
+                <h3>Dirección de envío</h3>
+
+                <div class="datos-compra">
+
+                    <div class="campo completo">
+                        <label for="direccion">Calle y número</label>
+                        <input type="text" id="direccion"
+                            placeholder="Ingresa tu dirección" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="colonia">Colonia</label>
+                        <input type="text" id="colonia"
+                            placeholder="Ingresa tu colonia" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ciudad">Ciudad</label>
+                        <input type="text" id="ciudad"
+                            placeholder="Ciudad" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estado">Estado</label>
+                        <input type="text" id="estado"
+                            placeholder="Estado" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="codigoPostal">Código postal</label>
+                        <input type="text" id="codigoPostal"
+                            placeholder="Código postal" required>
+                    </div>
+
+                    <div class="campo completo">
+                        <label for="referencias">Referencias de entrega (opcional)</label>
+                        <input type="text" id="referencias"
+                            placeholder="Ej. Casa de dos pisos, portón negro">
+                    </div>
+
+                </div>
+
+                <!-- MÉTODO DE PAGO -->
+                <h3>Método de pago</h3>
+
+                <div class="campo completo">
+                    <label for="pago">Selecciona tu método de pago</label>
+
+                    <select id="pago" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Tarjeta de débito">Tarjeta de débito</option>
+                        <option value="Tarjeta de crédito">Tarjeta de crédito</option>
+                    </select>
+                </div>
+
+                <!-- DATOS DE TARJETA -->
+                <div id="datosTarjeta" class="datos-tarjeta">
+
+                    <div class="titulo-tarjeta">
+                        <h3>Información de la tarjeta</h3>
+                        <p>Ingresa los datos de tu tarjeta para la simulación de compra.</p>
+                    </div>
+
+                    <div class="datos-compra">
+
+                        <div class="campo completo">
+                            <label for="titular">Nombre del titular</label>
+                            <input type="text" id="titular"
+                                placeholder="Nombre que aparece en la tarjeta" required>
+                        </div>
+
+                        <div class="campo completo">
+                            <label for="numeroTarjeta">Número de tarjeta</label>
+                            <input type="text" id="numeroTarjeta"
+                                placeholder="0000 0000 0000 0000"
+                                inputmode="numeric"
+                                autocomplete="cc-number"
+                                maxlength="19" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="vencimiento">Fecha de vencimiento</label>
+                            <input type="text" id="vencimiento"
+                                placeholder="MM/AA"
+                                autocomplete="cc-exp"
+                                maxlength="5" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv"
+                                placeholder="000"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                maxlength="4" required>
+                        </div>
+
+                    </div>
+
+                    <p class="aviso-simulacion">
+                        <strong>Simulación escolar:</strong> este formulario no realiza cargos
+                        ni verifica tarjetas. No introduzcas datos bancarios reales.
+                    </p>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="botones-compra">
+
+                    <button type="button" id="regresar" class="boton-regresar">
+                        Regresar al carrito
+                    </button>
+
+                    <button type="submit" class="boton-finalizar">
+                        Confirmar pedido
+                    </button>
+
+                </div>
+
+            </form>
+        </section>
+
+        <!-- TICKET DE COMPRA -->
+        <section id="confirmacion" class="confirmacion">
+
+            <div class="icono-exito">✓</div>
+
+            <h2>¡Compra realizada exitosamente!</h2>
+            <p class="mensaje-exito">Gracias por comprar en MAXORA.</p>
+
+            <div id="ticket" class="ticket">
+
+                <div class="ticket-encabezado">
+                    <img src="IMAGENES/maxora_logo.png" alt="Logo MAXORA">
+                    <h2>COMPROBANTE DE COMPRA</h2>
+                    <p>Todo para ti y tu hogar</p>
+                </div>
+
+                <div class="ticket-datos">
+                    <p><strong>Pedido:</strong> <span id="ticketPedido"></span></p>
+                    <p><strong>Fecha:</strong> <span id="ticketFecha"></span></p>
+                    <p><strong>Cliente:</strong> <span id="ticketNombre"></span></p>
+                    <p><strong>Correo:</strong> <span id="ticketCorreo"></span></p>
+                    <p><strong>Teléfono:</strong> <span id="ticketTelefono"></span></p>
+                </div>
+
+                <hr>
+
+                <h3>Productos comprados</h3>
+
+                <div id="ticketProductos"></div>
+
+                <div class="ticket-total">
+                    <span>Total de compra:</span>
+                    <span id="ticketTotal"></span>
+                </div>
+
+                <hr>
+
+                <div class="ticket-direccion">
+                    <h3>Dirección de entrega</h3>
+                    <p id="ticketDireccion"></p>
+                    <p id="ticketReferencias"></p>
+                </div>
+
+                <div class="ticket-pago">
+                    <p><strong>Método de pago:</strong> <span id="ticketMetodo"></span></p>
+                    <p><strong>Estado:</strong> Compra simulada exitosa</p>
+                </div>
+
+                <div class="ticket-pie">
+                    <p>¡Gracias por elegir MAXORA!</p>
+                    <p>Tu pedido ha sido registrado correctamente.</p>
+                </div>
+
+            </div>
+
+            <div class="acciones-ticket">
+                <button type="button" id="imprimirTicket" class="boton-finalizar">
+                    Imprimir ticket
+                </button>
+
+                <a href="Home_users_maxora.html" class="boton-tienda">
+                    Volver a la tienda
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+        <p>MAXORA | Todo para ti y tu hogar</p>
+    </footer>
+
+    <script src="carrito_maxora.js"></script>
+
+</body>
+</html>

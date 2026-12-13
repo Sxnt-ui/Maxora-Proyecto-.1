@@ -1,0 +1,593 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F6F8;
+    color: #0D1B3D;
+}
+
+/* BARRA SUPERIOR */
+
+.barra-superior {
+    background-color: #E63946;
+    color: white;
+    text-align: center;
+    padding: 9px;
+    font-size: 13px;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background-color: #0D1B3D;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 145px;
+    height: auto;
+}
+
+.acciones-header {
+    display: flex;
+    gap: 25px;
+}
+
+.acciones-header a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.acciones-header a:hover {
+    color: #E63946;
+}
+
+/* MENÚ */
+
+.menu {
+    background-color: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.menu a {
+    color: #0D1B3D;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #E63946;
+}
+
+/* CARRUSEL */
+
+.carrusel {
+    width: 100%;
+    background-color: #FFFFFF;
+}
+
+.contenedor-carrusel {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.diapositiva {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease;
+}
+
+.diapositiva.activa {
+    opacity: 1;
+    visibility: visible;
+}
+
+.diapositiva img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* FLECHAS */
+
+.flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(13, 27, 61, 0.75);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.flecha:hover {
+    background-color: #E63946;
+}
+
+.anterior {
+    left: 20px;
+}
+
+.siguiente {
+    right: 20px;
+}
+
+/* INDICADORES */
+
+.indicadores {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 5;
+}
+
+.punto {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.punto.activo {
+    background-color: #E63946;
+    transform: scale(1.2);
+}
+
+/* CATÁLOGO */
+
+.catalogo {
+    width: 90%;
+    max-width: 1250px;
+    margin: 40px auto;
+}
+
+.encabezado-catalogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-catalogo h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.encabezado-catalogo p {
+    color: #6B7280;
+    font-size: 14px;
+}
+
+.volver {
+    color: #E63946;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.volver:hover {
+    text-decoration: underline;
+}
+
+/* PRODUCTOS */
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.producto {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+.imagen-producto {
+    width: 100%;
+    height: 205px;
+    padding: 15px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagen-producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.informacion-producto {
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.categoria-producto {
+    color: #E63946;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.informacion-producto h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    min-height: 42px;
+    margin-bottom: 12px;
+}
+
+/* PRECIO */
+
+.precio {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #0D1B3D;
+}
+
+/* FILA DEL PRECIO Y FAVORITOS */
+
+.fila-precio-favorito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.fila-precio-favorito .precio {
+    margin-bottom: 0;
+}
+
+/* CORAZÓN DE FAVORITOS: MISMO ESTILO EN MAXORA */
+
+.boton-favorito {
+    background: transparent;
+    border: none;
+    color: #E63946;
+    font-size: 28px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.boton-favorito:hover {
+    transform: scale(1.15);
+    background: transparent;
+    color: #E63946;
+}
+
+.boton-favorito.activo {
+    color: #E63946;
+    background: transparent;
+}
+
+.boton-favorito.activo:hover {
+    background: transparent;
+}
+
+/* BOTÓN DEL CARRITO */
+
+.agregar-carrito {
+    background-color: #E63946;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: auto;
+    transition: 0.3s;
+}
+
+.agregar-carrito:hover {
+    background-color: #C92F3B;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    margin-top: 60px;
+    background-color: #0D1B3D;
+    color: white;
+}
+
+.beneficios {
+    padding: 35px 7%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 25px;
+}
+
+.beneficios span {
+    font-size: 27px;
+}
+
+.beneficios h3 {
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.beneficios p {
+    font-size: 13px;
+    color: #D1D5DB;
+}
+
+.copyright {
+    text-align: center;
+    padding: 18px;
+    border-top: 1px solid #34415E;
+    font-size: 12px;
+    color: #D1D5DB;
+}
+
+/* NOTIFICACIÓN */
+
+.notificacion {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    width: 340px;
+    max-width: calc(100% - 30px);
+    background-color: white;
+    padding: 17px;
+    border-left: 5px solid #059669;
+    border-radius: 9px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(120%);
+    transition: 0.35s;
+}
+
+.notificacion.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.icono-notificacion {
+    background-color: #D1FAE5;
+    color: #059669;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* NOTIFICACIÓN DE FAVORITO ELIMINADO */
+
+.notificacion.eliminado {
+    border-left-color: #E63946;
+}
+
+.notificacion.eliminado .icono-notificacion {
+    background-color: #FFE0E3;
+    color: #E63946;
+}
+
+.contenido-notificacion {
+    flex: 1;
+}
+
+.contenido-notificacion strong {
+    font-size: 14px;
+}
+
+.contenido-notificacion p {
+    color: #6B7280;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+#cerrarNotificacion {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #6B7280;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .productos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .acciones-header {
+        gap: 12px;
+    }
+
+    .acciones-header a {
+        font-size: 12px;
+    }
+
+    .beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor-carrusel {
+        height: 280px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .encabezado {
+        padding: 15px 4%;
+    }
+
+    .logo img {
+        width: 105px;
+    }
+
+    .acciones-header {
+        gap: 8px;
+    }
+
+    .acciones-header a {
+        font-size: 11px;
+    }
+
+    .catalogo {
+        width: 94%;
+    }
+
+    .productos {
+        gap: 12px;
+    }
+
+    .imagen-producto {
+        height: 145px;
+    }
+
+    .informacion-producto {
+        padding: 12px;
+    }
+
+    .informacion-producto h3 {
+        font-size: 13px;
+    }
+
+    .precio {
+        font-size: 17px;
+    }
+
+    .boton-favorito {
+        font-size: 28px;
+        width: 35px;
+        height: 35px;
+    }
+
+    .encabezado-catalogo {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .contenedor-carrusel {
+        height: 200px;
+    }
+
+    .flecha {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .anterior {
+        left: 10px;
+    }
+
+    .siguiente {
+        right: 10px;
+    }
+
+}
+
+/* ======================================
+   ADMINISTRACION DE CATEGORIAS MAXORA
+====================================== */
+.identificacion-admin{display:inline-block;background:#E63946;color:#fff;padding:8px 12px;border-radius:7px;font-size:12px;font-weight:bold;margin-left:10px}
+.panel-admin-categoria{width:90%;max-width:1200px;margin:28px auto 20px;padding:22px;background:#fff;border:1px solid #e5e7eb;border-left:5px solid #E63946;border-radius:12px;box-shadow:0 4px 15px rgba(13,27,61,.06)}
+.panel-admin-titulo{display:flex;justify-content:space-between;align-items:center;gap:18px}.panel-admin-titulo h2{font-size:21px;color:#0D1B3D;margin:8px 0}.panel-admin-titulo p{font-size:13px;color:#6B7280}.etiqueta-admin{display:inline-block;background:#FDE8E9;color:#E63946;padding:5px 9px;border-radius:5px;font-size:10px;font-weight:bold;letter-spacing:.5px}.btn-admin-agregar,.btn-admin-guardar{background:#E63946;color:white;border:0;border-radius:7px;padding:12px 17px;font-weight:bold;cursor:pointer}.btn-admin-agregar:hover,.btn-admin-guardar:hover{background:#0D1B3D}.form-admin-contenedor{position:relative;margin-top:22px;padding:22px;background:#F5F6F8;border-radius:10px}.form-admin-contenedor[hidden],.campos-admin label[hidden]{display:none}.form-admin-contenedor h3{margin-bottom:18px}.cerrar-form-admin{position:absolute;right:14px;top:10px;border:0;background:#FDE8E9;color:#E63946;border-radius:50%;width:32px;height:32px;font-size:23px;cursor:pointer}.campos-admin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.campos-admin label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:bold;color:#0D1B3D}.campos-admin input,.campos-admin select{width:100%;padding:11px;border:1px solid #D1D5DB;border-radius:7px;background:#fff;font-size:14px}.ayuda-admin{font-size:12px;color:#6B7280;margin-top:14px}.mensaje-admin{min-height:18px;margin-top:12px;font-size:13px;font-weight:bold;color:#E63946}.acciones-form-admin{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}.btn-admin-cancelar{border:0;border-radius:7px;padding:12px 17px;background:#E5E7EB;color:#0D1B3D;font-weight:bold;cursor:pointer}.productos-admin-agregados{width:90%;max-width:1200px;margin:0 auto 25px}.productos-admin-agregados:empty{display:none}.productos-admin-agregados h3{margin:12px 0}.tarjeta-sin-imagen{height:100%;min-height:170px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#0D1B3D,#243b68);color:white;border-radius:9px;text-align:center;padding:15px}.tarjeta-sin-imagen strong{font-size:30px;color:#E63946}.tarjeta-sin-imagen span{font-size:12px;letter-spacing:1px}.producto-admin-nuevo{position:relative}.producto-admin-nuevo .quitar-producto-admin{margin-top:8px;width:100%;padding:9px;border:1px solid #E63946;color:#E63946;background:white;border-radius:7px;cursor:pointer;font-weight:bold}.producto-admin-nuevo .quitar-producto-admin:hover{background:#E63946;color:white}
+@media(max-width:700px){.panel-admin-titulo{align-items:flex-start;flex-direction:column}.campos-admin{grid-template-columns:1fr}.panel-admin-categoria{width:94%;padding:16px}.productos-admin-agregados{width:94%}.identificacion-admin{margin:8px 0}}
+
+
+/* ==========================================
+   AJUSTES FINALES DE ADMINISTRACIÓN MAXORA
+   Hoja exclusiva de esta categoría
+========================================== */
+.encabezado { min-height: 82px; padding: 14px clamp(18px, 5vw, 75px); display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.logo { display:flex; align-items:center; flex:0 0 auto; }
+.logo img { display:block; width:145px; max-width:100%; height:auto; }
+.acciones-header { display:flex; align-items:center; justify-content:flex-end; gap:12px; flex-wrap:wrap; }
+.acciones-header a { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:9px 16px; border:1px solid rgba(255,255,255,.24); border-radius:8px; color:#fff; font-weight:700; text-decoration:none; white-space:nowrap; }
+.acciones-header a:hover { background:#E63946; border-color:#E63946; color:#fff; }
+.identificacion-admin { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:9px 15px; border-radius:8px; background:rgba(255,255,255,.12); color:#fff; font-size:13px; font-weight:700; white-space:nowrap; }
+.menu { align-items:center; flex-wrap:wrap; row-gap:12px; }
+.notificacion { z-index:9999; }
+.notificacion.eliminado { border-left:5px solid #E63946; }
+.notificacion:not(.eliminado) { border-left:5px solid #16A34A; }
+@media (max-width:700px) { .encabezado { justify-content:center; } .acciones-header { justify-content:center; } .menu { gap:16px; padding:13px 5%; } .panel-admin-titulo { align-items:flex-start; flex-direction:column; } .campos-admin { grid-template-columns:1fr; } .encabezado-catalogo { align-items:flex-start; flex-direction:column; gap:12px; } }
