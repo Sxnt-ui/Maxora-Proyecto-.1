@@ -478,12 +478,49 @@ function generarTicket(pedido, datosComprador, productosComprados, totalCompra) 
 // CONFIRMAR PEDIDO
 // ======================================
 
-formularioCompra.addEventListener("submit", function(event) {
+formularioCompra.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
     if (carrito.length === 0) {
         return;
+    }
+
+
+    // DESCONTAR STOCK EN LA BASE DE DATOS
+
+    if (!MaxoraAPI.haySesion()) {
+
+        alert("Inicia sesión para finalizar tu compra.");
+
+        window.location.href = "Login_maxora.html";
+
+        return;
+
+    }
+
+    const botonConfirmar = formularioCompra.querySelector('[type="submit"]');
+
+    if (botonConfirmar) {
+        botonConfirmar.disabled = true;
+    }
+
+    try {
+
+        await MaxoraAPI.comprar();
+
+    } catch (error) {
+
+        alert(error.message);
+
+        return;
+
+    } finally {
+
+        if (botonConfirmar) {
+            botonConfirmar.disabled = false;
+        }
+
     }
 
 

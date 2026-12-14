@@ -1,0 +1,111 @@
+MAXORA - BASE DE DATOS CON DOCKER (PostgreSQL + PostgREST)
+
+QUÉ SE INSTALA
+- PostgreSQL 17 ........ la base de datos (puerto 5432)
+- PostgREST ............ API REST automática para el JavaScript (http://localhost:3000)
+- pgAdmin .............. panel web para ver las tablas (http://localhost:5050)
+No se necesita Node ni otro backend: las páginas siguen siendo HTML + CSS + JS con Live Server.
+
+ARCHIVOS
+- docker-compose.yml ........ define los 3 contenedores
+- pgadmin/servers.json ...... registra el servidor MAXORA en pgAdmin
+- .env ...................... contraseñas locales (NO se sube a GitHub). Para otro equipo: copiar .env.example como .env
+- db/init/01_esquema.sql .... tablas, roles y seguridad
+- db/init/02_funciones.sql .. login, perfil y administración de clientes
+- db/init/03_productos.sql .. 8 categorías y 200 productos (generado desde catalogo_maxora.js)
+- db/init/04_cuentas.sql .... cuentas iniciales
+- db/init/05_stock.sql ...... stock (1 a 5 piezas por producto) y función de compra
+
+STOCK
+- Cada producto muestra "Disponibles: N" (o "Agotado") en la vista del comprador.
+- No se pueden poner en el carrito más piezas de las que hay.
+- Al confirmar el pedido se descuenta el stock (POST /rpc/comprar). Hay que tener sesión.
+- El administrador indica el stock al agregar un producto. Para cambiar el stock de
+  uno existente: pgAdmin -> MAXORA -> maxora -> Schemas -> api -> Tables -> productos.
+- Aplicar 05_stock.sql a una base que ya existía:
+    Get-Content db\init\05_stock.sql -Raw | docker exec -i maxora_db psql -U root -d maxora
+
+CONEXIÓN DE LAS PÁGINAS
+- api_maxora.js se carga en todas las páginas antes que su JavaScript.
+- Login, cuentas, perfil, productos (categorías, promociones, inicio), favoritos y carrito
+  se leen y guardan en la base de datos. Sin sesión solo se ve el catálogo.
+- Si Docker está apagado, las páginas muestran un aviso rojo arriba.
+
+INICIAR (con Docker Desktop abierto, en la carpeta del proyecto)
+    docker compose up -d
+Comprobar:  http://localhost:3000/productos?limit=3
+
+DETENER
+    docker compose down
+REINICIAR DESDE CERO (borra todos los datos y vuelve a cargar los scripts)
+    docker compose down -v
+    docker compose up -d
+Los scripts de db/init solo se ejecutan la primera vez, cuando el volumen está vacío.
+
+ENTRAR A PGADMIN (http://localhost:5050)
+    Abre sin login. A la izquierda: Servers -> MAXORA. La primera vez pide la contraseña
+    de PostgreSQL: rootroot (marca "Save password" para no volver a escribirla).
+    Tablas: MAXORA -> Databases -> maxora -> Schemas -> api / privado -> Tables
+    Ver datos: clic derecho en una tabla -> View/Edit Data -> All Rows
+
+CUENTAS INICIALES
+    admin@gmail.com   / admin1234   (administrador)
+    pepito@gmail.com  / 2244
+    maria@gmail.com   / maria123    (tiene favoritos y carrito de ejemplo)
+    carlos@gmail.com  / carlos123
+    ana@gmail.com     / ana123
+
+TABLAS
+    api.categorias      nombre, orden
+    api.productos       id, nombre, precio, descuento, precio_promocional, imagen, categoria, origen
+    api.favoritos       usuario_id, producto_id
+    api.carrito_items   usuario_id, producto_id, cantidad
+    privado.usuarios    cuentas con contraseña cifrada (no accesible desde la API)
+Las imágenes se guardan como ruta (Imagenes/archivo.webp); los archivos siguen en la carpeta Imagenes.
+
+USO DESDE JAVASCRIPT
+    const API = "http://localhost:3000";
+
+    // Productos de una categoría (sin sesión)
+    fetch(API + "/productos?categoria=eq.Electrónica&order=id")
+
+    // Iniciar sesión: guarda el token
+    const r = await fetch(API + "/rpc/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ correo: "maria@gmail.com", contrasena: "maria123" })
+    });
+    const { token, usuario } = await r.json();   // si r.ok es false, credenciales incorrectas
+
+    // Peticiones con sesión: enviar el token
+    const conSesion = { "Content-Type": "application/json", "Authorization": "Bearer " + token };
+
+    fetch(API + "/favoritos?select=producto_id,productos(*)", { headers: conSesion })
+    fetch(API + "/favoritos", { method: "POST", headers: conSesion, body: JSON.stringify({ producto_id: "24" }) })
+    fetch(API + "/favoritos?producto_id=eq.24", { method: "DELETE", headers: conSesion })
+
+    fetch(API + "/carrito_items?select=cantidad,productos(*)", { headers: conSesion })
+    fetch(API + "/carrito_items", { method: "POST", headers: conSesion, body: JSON.stringify({ producto_id: "24", cantidad: 1 }) })
+    fetch(API + "/carrito_items?producto_id=eq.24", { method: "PATCH", headers: conSesion, body: JSON.stringify({ cantidad: 3 }) })
+
+    fetch(API + "/rpc/mi_perfil", { headers: conSesion })
+    fetch(API + "/rpc/actualizar_perfil", { method: "POST", headers: conSesion, body: JSON.stringify({ nombre: "María", telefono: "", direccion: "" }) })
+
+    // Solo administrador
+    fetch(API + "/productos", { method: "POST", headers: conSesion, body: JSON.stringify({ nombre: "Producto", precio: 999, categoria: "Muebles" }) })
+    fetch(API + "/productos?id=eq.admin-123", { method: "DELETE", headers: conSesion })
+    fetch(API + "/clientes", { headers: conSesion })
+    fetch(API + "/rpc/crear_cliente", { method: "POST", headers: conSesion, body: JSON.stringify({ nombre: "Luis", correo: "luis@gmail.com", contrasena: "1234" }) })
+    fetch(API + "/rpc/eliminar_cliente", { method: "POST", headers: conSesion, body: JSON.stringify({ id: 5 }) })
+
+SEGURIDAD
+- Cada cliente solo puede leer y modificar sus propios favoritos y carrito.
+- Sin sesión solo se puede ver el catálogo e iniciar sesión.
+- Solo el administrador puede crear, editar o borrar productos y clientes.
+- La sesión (token) dura 8 horas.
+
+PENDIENTE: AVISO SOBRE IMÁGENES
+Estas imágenes del catálogo no existen en la carpeta Imagenes:
+    casco abatible.jpg, casco integral.jpg, maletero motocicleta.jpg, rodilleras motociclista.webp,
+    bomba aire bicicleta.jpg, luz led bicicleta.webp
+(candado bicicleta se corrigió a .avif en la base de datos)

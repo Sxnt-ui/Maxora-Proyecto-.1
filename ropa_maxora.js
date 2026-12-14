@@ -1,44 +1,20 @@
 
-const productos = [
-    { id: "126", nombre: "Playera básica para hombre", precio: 249, imagen: "IMAGENES/playera basica hombre.avif" },
-    { id: "127", nombre: "Playera estampada para mujer", precio: 299, imagen: "IMAGENES/playera mujer estampada.avif" },
-    { id: "128", nombre: "Camisa casual para hombre", precio: 499, imagen: "IMAGENES/camisa casual hombre.webp" },
-    { id: "129", nombre: "Blusa elegante para mujer", precio: 399, imagen: "IMAGENES/blusa elegante mujer.webp" },
-    { id: "130", nombre: "Pantalón de mezclilla para hombre", precio: 699, imagen: "IMAGENES/jeans hombre.avif" },
-    { id: "131", nombre: "Jeans skinny para mujer", precio: 649, imagen: "IMAGENES/jeans mujer.avif" },
-    { id: "132", nombre: "Sudadera con capucha unisex", precio: 599, imagen: "IMAGENES/sudadera capucha.webp" },
-    { id: "133", nombre: "Chamarra de mezclilla para hombre", precio: 899, imagen: "IMAGENES/chamarra mezclilla hombre.jpg" },
-    { id: "134", nombre: "Chamarra acolchada para mujer", precio: 1099, imagen: "IMAGENES/chamarra mujer.jpg" },
-    { id: "135", nombre: "Vestido casual para mujer", precio: 699, imagen: "IMAGENES/vestido casual.webp" },
-    { id: "136", nombre: "Vestido elegante de noche", precio: 1199, imagen: "IMAGENES/vestido elegante.webp" },
-    { id: "137", nombre: "Short deportivo para hombre", precio: 349, imagen: "IMAGENES/short deportivo hombre.webp" },
-    { id: "138", nombre: "Leggings deportivos para mujer", precio: 399, imagen: "IMAGENES/leggins mujer.webp" },
-    { id: "139", nombre: "Playera deportiva hombre - Gymshark", precio: 799, imagen: "IMAGENES/gymshark man.webp" },
-    { id: "140", nombre: "Conjunto deportivo para mujer - Gymshark", precio: 749, imagen: "IMAGENES/conjunto deportivo mujer.webp" },
-    { id: "141", nombre: "Pijama de algodón para hombre", precio: 499, imagen: "IMAGENES/pijama hombre.webp" },
-    { id: "142", nombre: "Pijama de algodón para mujer", precio: 499, imagen: "IMAGENES/pijama mujer.webp" },
-    { id: "143", nombre: "Ropa interior para hombre", precio: 299, imagen: "IMAGENES/ropa interior hombre.webp" },
-    { id: "144", nombre: "Paquete de ropa interior para mujer", precio: 349, imagen: "IMAGENES/ropa interior mujer.webp" },
-    { id: "145", nombre: "Chaleco casual para hombre", precio: 599, imagen: "IMAGENES/chaleco hombre.webp" },
-    { id: "146", nombre: "Falda casual para mujer", precio: 449, imagen: "IMAGENES/falda mujer.webp" },
-    { id: "147", nombre: "Suéter tejido para mujer", precio: 649, imagen: "IMAGENES/sueter mujer.webp" },
-    { id: "148", nombre: "Abrigo largo para mujer", precio: 1399, imagen: "IMAGENES/abrigo mujer.webp" },
-    { id: "149", nombre: "Pantalón cargo para hombre", precio: 749, imagen: "IMAGENES/pantalon cargo hombre.webp" },
-    { id: "150", nombre: "Overol de mezclilla para mujer", precio: 899, imagen: "IMAGENES/overol mujer.webp" }
-];
+// Productos de la base de datos (api_maxora.js).
+// En la página de administración solo se dibujan los del catálogo;
+// los creados por el administrador se muestran en su propia sección.
+const productos = MaxoraAPI.productosSync({
+    categoria: "Ropa",
+    soloCatalogo: MaxoraAPI.esPaginaAdmin()
+});
 
-const descuentos = {
-    "126": 10,
-    "128": 15,
-    "131": 20,
-    "133": 12,
-    "136": 25,
-    "139": 18,
-    "142": 10,
-    "145": 15,
-    "148": 20,
-    "150": 12
-};
+// Descuentos tomados de la base de datos
+const descuentos = {};
+
+productos.forEach(function(producto) {
+    if (producto.descuento) {
+        descuentos[producto.id] = producto.descuento;
+    }
+});
 
 const CATEGORIA = "Ropa";
 

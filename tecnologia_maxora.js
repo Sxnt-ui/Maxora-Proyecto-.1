@@ -1,44 +1,20 @@
 
-const productos = [
-    { id: "101", nombre: "Tablet Samsung Galaxy Tab A9", precio: 3499, imagen: "IMAGENES/tablet samsung a9.jpg" },
-    { id: "102", nombre: "iPad Apple 10.9 pulgadas", precio: 8999, imagen: "IMAGENES/ipad apple.webp" },
-    { id: "103", nombre: "Tablet Lenovo Tab M11", precio: 4299, imagen: "IMAGENES/lenovo tap m11.webp" },
-    { id: "104", nombre: "Amazon Echo Dot 5.ª generación", precio: 999, imagen: "IMAGENES/echo dot 5.webp" },
-    { id: "105", nombre: "Google Nest Mini", precio: 899, imagen: "IMAGENES/google nest mini.webp" },
-    { id: "106", nombre: "Apple Watch SE", precio: 4999, imagen: "IMAGENES/apple watch se.avif" },
-    { id: "107", nombre: "Samsung Galaxy Watch 7", precio: 4299, imagen: "IMAGENES/galaxy watch 7.jpg" },
-    { id: "108", nombre: "Audífonos Apple AirPods 4", precio: 2999, imagen: "IMAGENES/airpods 4.jpg" },
-    { id: "109", nombre: "Audífonos Sony WH-1000XM5", precio: 5999, imagen: "IMAGENES/sony audifonos.avif" },
-    { id: "110", nombre: "Bocina inteligente JBL Charge 5", precio: 2799, imagen: "IMAGENES/jbl charge 5.avif" },
-    { id: "111", nombre: "Proyector portátil Full HD", precio: 3299, imagen: "IMAGENES/proyector full hd.jpg" },
-    { id: "112", nombre: "Cámara digital Canon EOS R50", precio: 16999, imagen: "IMAGENES/canon eos r50.avif" },
-    { id: "113", nombre: "Cámara de acción GoPro HERO", precio: 13099, imagen: "IMAGENES/gopro hero.webp" },
-    { id: "114", nombre: "Dron DJI Mini 4K", precio: 9169, imagen: "IMAGENES/dji mini 4k.webp" },
-    { id: "115", nombre: "Teclado mecánico Logitech", precio: 1599, imagen: "IMAGENES/teclado logitech.webp" },
-    { id: "116", nombre: "Monitor Samsung 27 pulgadas", precio: 3999, imagen: "IMAGENES/monitor samsunf 24.png" },
-    { id: "117", nombre: "Monitor gamer ASUS 24 pulgadas", precio: 3499, imagen: "IMAGENES/monitor asus 24.webp" },
-    { id: "118", nombre: "Disco duro externo Seagate 2TB", precio: 1699, imagen: "IMAGENES/disco duro seagate.jpg" },
-    { id: "119", nombre: "Memoria USB Kingston 128GB", precio: 249, imagen: "IMAGENES/usb kingston 128.webp" },
-    { id: "120", nombre: "SSD Kingston 1TB", precio: 1799, imagen: "IMAGENES/ssd kingston 1tb.webp" },
-    { id: "121", nombre: "Router TP-Link Wi-Fi 6", precio: 1299, imagen: "IMAGENES/router tplink wifi 6.jpg" },
-    { id: "122", nombre: "Impresora multifuncional Epson EcoTank", precio: 4499, imagen: "IMAGENES/epson ecotank.webp" },
-    { id: "123", nombre: "No break APC 900VA", precio: 5889, imagen: "IMAGENES/no break apc.webp" },
-    { id: "124", nombre: "Micrófono USB HyperX SoloCast", precio: 1399, imagen: "IMAGENES/hyperx solocast.jpg" },
-    { id: "125", nombre: "Webcam Logitech Full HD", precio: 1779, imagen: "IMAGENES/webcam logitech.webp" }
-];
+// Productos de la base de datos (api_maxora.js).
+// En la página de administración solo se dibujan los del catálogo;
+// los creados por el administrador se muestran en su propia sección.
+const productos = MaxoraAPI.productosSync({
+    categoria: "Tecnología",
+    soloCatalogo: MaxoraAPI.esPaginaAdmin()
+});
 
-const descuentos = {
-    "101": 15,
-    "102": 20,
-    "104": 10,
-    "106": 18,
-    "109": 25,
-    "112": 12,
-    "114": 20,
-    "116": 10,
-    "120": 15,
-    "122": 18
-};
+// Descuentos tomados de la base de datos
+const descuentos = {};
+
+productos.forEach(function(producto) {
+    if (producto.descuento) {
+        descuentos[producto.id] = producto.descuento;
+    }
+});
 
 const CATEGORIA = "Tecnología";
 

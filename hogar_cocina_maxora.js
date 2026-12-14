@@ -1,173 +1,24 @@
 
-const productos = [
-    {
-        id: "151",
-        nombre: "Juego de sábanas matrimonial",
-        precio: 599,
-        imagen: "IMAGENES/sabanas matrimonial.webp"
-    },
-    {
-        id: "152",
-        nombre: "Edredón matrimonial acolchado",
-        precio: 899,
-        imagen: "IMAGENES/endredon matrimonail.webp"
-    },
-    {
-        id: "153",
-        nombre: "Juego de toallas de baño",
-        precio: 449,
-        imagen: "IMAGENES/juego toallas.webp"
-    },
-    {
-        id: "154",
-        nombre: "Cortinas blackout para habitación",
-        precio: 699,
-        imagen: "IMAGENES/cortinas blackout.jpg"
-    },
-    {
-        id: "155",
-        nombre: "Tapete decorativo para sala",
-        precio: 799,
-        imagen: "IMAGENES/tapete decorativo.webp"
-    },
-    {
-        id: "156",
-        nombre: "Lámpara de mesa moderna",
-        precio: 499,
-        imagen: "IMAGENES/lampara mesa.webp"
-    },
-    {
-        id: "157",
-        nombre: "Lámpara de techo LED",
-        precio: 899,
-        imagen: "IMAGENES/lampara techo led.avif"
-    },
-    {
-        id: "158",
-        nombre: "Espejo decorativo de pared",
-        precio: 649,
-        imagen: "IMAGENES/espejo decorativo.webp"
-    },
-    {
-        id: "159",
-        nombre: "Set de cojines decorativos",
-        precio: 399,
-        imagen: "IMAGENES/cojines decorativos.webp"
-    },
-    {
-        id: "160",
-        nombre: "Organizador de clóset",
-        precio: 299,
-        imagen: "IMAGENES/organizador closet.webp"
-    },
-    {
-        id: "161",
-        nombre: "Juego de platos de cerámica",
-        precio: 799,
-        imagen: "IMAGENES/juego platos ceramica.webp"
-    },
-    {
-        id: "162",
-        nombre: "Juego de vasos de vidrio",
-        precio: 249,
-        imagen: "IMAGENES/juego vasos de vidrio.webp"
-    },
-    {
-        id: "163",
-        nombre: "Juego de cubiertos de acero inoxidable",
-        precio: 499,
-        imagen: "IMAGENES/juego cubiertos.webp"
-    },
-    {
-        id: "164",
-        nombre: "Batería de cocina de 10 piezas",
-        precio: 1499,
-        imagen: "IMAGENES/bateria cocina.jpg"
-    },
-    {
-        id: "165",
-        nombre: "Sartén antiadherente",
-        precio: 399,
-        imagen: "IMAGENES/sarten antiadherente.jpg"
-    },
-    {
-        id: "166",
-        nombre: "Olla de presión de 6 litros",
-        precio: 999,
-        imagen: "IMAGENES/olla presion.avif"
-    },
-    {
-        id: "167",
-        nombre: "Juego de recipientes herméticos",
-        precio: 349,
-        imagen: "IMAGENES/recipientes hermeticos.jpg"
-    },
-    {
-        id: "168",
-        nombre: "Tabla de cortar de bambú",
-        precio: 199,
-        imagen: "IMAGENES/tabla cortar bambu.webp"
-    },
-    {
-        id: "169",
-        nombre: "Cuchillos de cocina de 6 piezas",
-        precio: 599,
-        imagen: "IMAGENES/cuchillos cocina.jpg"
-    },
-    {
-        id: "170",
-        nombre: "Dispensador de agua para cocina",
-        precio: 399,
-        imagen: "IMAGENES/dispensador agua.webp"
-    },
-    {
-        id: "171",
-        nombre: "Escurridor de platos de acero",
-        precio: 449,
-        imagen: "IMAGENES/escurridor acero.jpg"
-    },
-    {
-        id: "172",
-        nombre: "Bote de basura con pedal",
-        precio: 499,
-        imagen: "IMAGENES/bote basura pedal.jpg"
-    },
-    {
-        id: "173",
-        nombre: "Set de organizadores para cocina",
-        precio: 299,
-        imagen: "IMAGENES/organizadores cocina.webp"
-    },
-    {
-        id: "174",
-        nombre: "Carrito organizador multiusos",
-        precio: 699,
-        imagen: "IMAGENES/carrito organizador.avif"
-    },
-    {
-        id: "175",
-        nombre: "Juego de utensilios de cocina",
-        precio: 349,
-        imagen: "IMAGENES/utencilios cocina.avif"
-    }
-];
+// Productos de la base de datos (api_maxora.js).
+// En la página de administración solo se dibujan los del catálogo;
+// los creados por el administrador se muestran en su propia sección.
+const productos = MaxoraAPI.productosSync({
+    categoria: "Hogar y cocina",
+    soloCatalogo: MaxoraAPI.esPaginaAdmin()
+});
 
 // ======================================
 // DESCUENTOS
 // ======================================
 
-const descuentos = {
-    "151": 20,
-    "153": 10,
-    "155": 15,
-    "157": 18,
-    "161": 12,
-    "164": 25,
-    "166": 15,
-    "169": 10,
-    "172": 20,
-    "174": 12
-};
+// Descuentos tomados de la base de datos
+const descuentos = {};
+
+productos.forEach(function(producto) {
+    if (producto.descuento) {
+        descuentos[producto.id] = producto.descuento;
+    }
+});
 
 const CATEGORIA = "Hogar y cocina";
 

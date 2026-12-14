@@ -2,6 +2,7 @@
 // ======================================
 // LOGIN MAXORA
 // ADMINISTRADOR Y CLIENTES REGISTRADOS
+// Las cuentas se validan en la base de datos (api_maxora.js)
 // ======================================
 
 // ELEMENTOS DEL HTML
@@ -11,13 +12,6 @@ const usuario = document.getElementById("usuario");
 const contrasena = document.getElementById("contrasena");
 const mostrar = document.getElementById("mostrar");
 const mensaje = document.getElementById("mensaje");
-
-// ======================================
-// DATOS DEL ADMINISTRADOR
-// ======================================
-
-const usuarioAdmin = "admin@gmail.com";
-const contrasenaAdmin = "admin1234";
 
 // ======================================
 // MOSTRAR Y OCULTAR CONTRASEÑA
@@ -47,130 +41,45 @@ if (mostrar) {
 // INICIAR SESION
 // ======================================
 
-formulario.addEventListener("submit", function(event) {
+formulario.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
     const correoIngresado = usuario.value.trim().toLowerCase();
     const contrasenaIngresada = contrasena.value;
 
-    mensaje.textContent = "";
-    mensaje.style.color = "#E63946";
+    mensaje.textContent = "Verificando...";
+    mensaje.style.color = "#457B9D";
 
-    // ==================================
-    // VALIDAR ADMINISTRADOR
-    // ==================================
+    try {
 
-    if (
-        correoIngresado === usuarioAdmin &&
-        contrasenaIngresada === contrasenaAdmin
-    ) {
+        const cuenta = await MaxoraAPI.iniciarSesion(
+            correoIngresado,
+            contrasenaIngresada
+        );
 
-        localStorage.setItem("usuarioActivo", usuarioAdmin);
-        localStorage.setItem("nombreUsuarioActivo", "Administrador");
-        localStorage.setItem("tipoUsuarioActivo", "admin");
+        const esAdmin = cuenta.tipo === "admin";
 
-        mensaje.textContent =
-            "¡Bienvenido, administrador! Redirigiendo...";
+        mensaje.textContent = esAdmin
+            ? "¡Bienvenido, administrador! Redirigiendo..."
+            : "¡Bienvenido a MAXORA! Redirigiendo...";
 
         mensaje.style.color = "green";
 
         setTimeout(function() {
 
-            window.location.href = "home_admin_maxora.html";
+            window.location.href = esAdmin
+                ? "home_admin_maxora.html"
+                : "Home_users_maxora.html";
 
         }, 1500);
 
-        return;
+    } catch (error) {
+
+        // Correo o contraseña incorrectos, o la base de datos no responde
+        mensaje.textContent = error.message;
+        mensaje.style.color = "#E63946";
 
     }
-
-    // ==================================
-    // VALIDAR CLIENTES REGISTRADOS
-    // ==================================
-
-    const cuentas = JSON.parse(
-        localStorage.getItem("cuentasMAXORA")
-    ) || [];
-
-    const clienteEncontrado = cuentas.find(function(cliente) {
-
-        return (
-            cliente.correo.toLowerCase() === correoIngresado &&
-            cliente.contrasena === contrasenaIngresada &&
-            cliente.tipo === "cliente"
-        );
-
-    });
-
-    if (clienteEncontrado) {
-
-        // GUARDAR SESION DEL CLIENTE
-
-        localStorage.setItem(
-            "usuarioActivo",
-            clienteEncontrado.correo
-        );
-
-        localStorage.setItem(
-            "nombreUsuarioActivo",
-            clienteEncontrado.nombre
-        );
-
-        localStorage.setItem(
-            "tipoUsuarioActivo",
-            "cliente"
-        );
-
-        // GUARDAR IDENTIFICADOR DE LA CUENTA
-
-        localStorage.setItem(
-            "idUsuarioActivo",
-            clienteEncontrado.id
-        );
-
-        // GUARDAR DATOS DEL PERFIL
-
-        localStorage.setItem(
-            "nombrePerfil",
-            clienteEncontrado.nombre
-        );
-
-        localStorage.setItem(
-            "correoPerfil",
-            clienteEncontrado.correo
-        );
-
-        localStorage.setItem(
-            "telefonoPerfil",
-            clienteEncontrado.telefono || ""
-        );
-
-        localStorage.setItem(
-            "direccionPerfil",
-            clienteEncontrado.direccion || ""
-        );
-
-        mensaje.textContent =
-            "¡Bienvenido a MAXORA! Redirigiendo...";
-
-        mensaje.style.color = "green";
-
-        setTimeout(function() {
-
-            window.location.href = "Home_users_maxora.html";
-
-        }, 1500);
-
-        return;
-
-    }
-
-    // ==================================
-    // CREDENCIALES INCORRECTAS
-    // ==================================
-
-    mensaje.textContent =
-        "Correo o contraseña incorrectos.";
 
 });

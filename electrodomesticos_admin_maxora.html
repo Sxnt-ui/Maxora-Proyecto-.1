@@ -83,6 +83,7 @@
                     <div class="campos-admin">
                         <label>Nombre del producto<input id="adminNombreProducto" type="text" required maxlength="100" placeholder="Nombre del producto"></label>
                         <label>Precio regular (MXN)<input id="adminPrecioProducto" type="number" min="0.01" step="0.01" required placeholder="Ej. 2500"></label>
+                        <label>Stock (piezas disponibles)<input id="adminStockProducto" type="number" min="0" step="1" required value="5" placeholder="Ej. 10"></label>
                         <label>¿Activar promoción?<select id="adminTienePromocion"><option value="no">No</option><option value="si">Sí</option></select></label>
                         <label id="campoPrecioPromo" hidden>Precio promocional (MXN)<input id="adminPrecioPromocional" type="number" min="0.01" step="0.01" placeholder="Ej. 1999"></label>
                     </div>
@@ -156,6 +157,7 @@
         <button type="button" id="cerrarNotificacion">×</button>
     </div>
 
+    <script src="api_maxora.js"></script>
     <script src="electrodomesticos_maxora.js"></script>
     <script src="electrodomesticos_admin_maxora.js"></script>
 

@@ -12,7 +12,6 @@
     }
 
     const categoria = 'Electrodomésticos';
-    const clave = "productosAdminMAXORA";
     const formulario = document.getElementById("formularioProductoAdmin");
     const panel = document.getElementById("formularioProductoContenedor");
     const abrir = document.getElementById("abrirFormularioProducto");
@@ -30,8 +29,10 @@
     const cerrarNotificacion = document.getElementById("cerrarNotificacion");
     let temporizador;
 
-    function leer() { return JSON.parse(localStorage.getItem(clave)) || []; }
-    function guardar(lista) { localStorage.setItem(clave, JSON.stringify(lista)); }
+    // Productos creados por el administrador, guardados en la base de datos
+    let productosAdmin = null;
+    function leer() { if (!productosAdmin) productosAdmin = MaxoraAPI.productosSync({ categoria, soloAdmin: true }); return productosAdmin.slice(); }
+    function recargar() { productosAdmin = null; }
     function precio(valor) { return Number(valor).toLocaleString("es-MX", {minimumFractionDigits:2, maximumFractionDigits:2}); }
     function escapar(valor) { return String(valor).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c])); }
 
@@ -82,12 +83,17 @@
         event.preventDefault();
         const nombre = document.getElementById("adminNombreProducto").value.trim();
         const regular = Number(document.getElementById("adminPrecioProducto").value);
+        const stock = Number(document.getElementById("adminStockProducto").value);
         const tienePromo = selectPromo.value === "si";
         const promo = Number(precioPromo.value);
         if (!nombre || !Number.isFinite(regular) || regular <= 0) { mensaje.textContent = "Verifica el nombre y el precio regular."; return; }
+        if (!Number.isInteger(stock) || stock < 0) { mensaje.textContent = "El stock debe ser un número entero de 0 o más."; return; }
         if (tienePromo && (!Number.isFinite(promo) || promo <= 0 || promo >= regular)) { mensaje.textContent = "El precio promocional debe ser menor al precio regular."; return; }
-        const nuevo = {id:"admin-"+Date.now(), nombre, precio:regular, precioPromocional:tienePromo?promo:null, descuento:tienePromo?Math.round((1-promo/regular)*100):0, imagen:"", categoria, origen:"admin"};
-        const lista = leer(); lista.push(nuevo); guardar(lista);
+        let nuevo;
+        try {
+            nuevo = MaxoraAPI.crearProductoSync({nombre, precio:regular, precioPromocional:tienePromo?promo:null, descuento:tienePromo?Math.round((1-promo/regular)*100):0, stock, categoria});
+        } catch (error) { mensaje.textContent = error.message; return; }
+        recargar();
         if (typeof productos !== "undefined" && !productos.some(p => String(p.id) === String(nuevo.id))) productos.push(nuevo);
         ocultarFormulario(); renderizar();
         avisar("¡Producto agregado!", `${nombre} ya forma parte de ${categoria}.`, "agregado");
@@ -112,7 +118,8 @@
         const eliminar = event.target.closest("[data-eliminar]");
         if (eliminar) {
             const id = eliminar.dataset.eliminar; const p = leer().find(x => String(x.id) === String(id)); if (!p) return;
-            guardar(leer().filter(x => String(x.id) !== String(id))); guardarFavoritos(obtenerFavoritos().filter(x => String(x.id) !== String(id)));
+            try { MaxoraAPI.eliminarProductoSync(id); } catch (error) { avisar("No se pudo eliminar", error.message, "eliminado"); return; }
+            recargar(); guardarFavoritos(obtenerFavoritos().filter(x => String(x.id) !== String(id)));
             if (typeof productos !== "undefined") { const i=productos.findIndex(x=>String(x.id)===String(id)); if(i>=0) productos.splice(i,1); }
             renderizar(); avisar("¡Producto eliminado!",`${p.nombre} se eliminó de ${categoria}.`,"eliminado");
         }

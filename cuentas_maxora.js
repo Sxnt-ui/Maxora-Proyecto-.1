@@ -52,54 +52,12 @@ const textoNotificacion = document.getElementById("textoNotificacion");
 
 
 // ======================================
-// CUENTAS INICIALES
-// ======================================
-
-const cuentaInicial = {
-    id: "cliente-1",
-    nombre: "Pepito",
-    correo: "pepito@gmail.com",
-    telefono: "",
-    direccion: "",
-    contrasena: "2244",
-    tipo: "cliente"
-};
-
-
-// ======================================
-// OBTENER CUENTAS GUARDADAS
+// OBTENER CUENTAS DE LA BASE DE DATOS
 // ======================================
 
 function obtenerCuentas() {
 
-    let cuentas = JSON.parse(localStorage.getItem("cuentasMAXORA"));
-
-    if (!cuentas) {
-
-        cuentas = [cuentaInicial];
-
-        localStorage.setItem(
-            "cuentasMAXORA",
-            JSON.stringify(cuentas)
-        );
-
-    }
-
-    return cuentas;
-
-}
-
-
-// ======================================
-// GUARDAR CUENTAS
-// ======================================
-
-function guardarCuentas(cuentas) {
-
-    localStorage.setItem(
-        "cuentasMAXORA",
-        JSON.stringify(cuentas)
-    );
+    return MaxoraAPI.clientesSync();
 
 }
 
@@ -299,29 +257,27 @@ formularioCliente.addEventListener("submit", function(event) {
 
     }
 
-    // CREAR NUEVO CLIENTE
+    // CREAR NUEVO CLIENTE EN LA BASE DE DATOS
 
-    const nuevoCliente = {
+    try {
 
-        id: "cliente-" + Date.now(),
+        MaxoraAPI.crearClienteSync({
+            nombre: nombre,
+            correo: correo,
+            telefono: telefono,
+            direccion: direccion,
+            contrasena: contrasena
+        });
 
-        nombre: nombre,
+    } catch (error) {
 
-        correo: correo,
+        mensajeFormulario.textContent = error.message;
 
-        telefono: telefono,
+        mensajeFormulario.style.color = "#E63946";
 
-        direccion: direccion,
+        return;
 
-        contrasena: contrasena,
-
-        tipo: "cliente"
-
-    };
-
-    cuentas.push(nuevoCliente);
-
-    guardarCuentas(cuentas);
+    }
 
     mostrarClientes();
 
@@ -394,15 +350,21 @@ confirmarEliminar.addEventListener("click", function() {
         return;
     }
 
-    let cuentas = obtenerCuentas();
+    try {
 
-    cuentas = cuentas.filter(function(cliente) {
+        MaxoraAPI.eliminarClienteSync(idClienteEliminar);
 
-        return cliente.id !== idClienteEliminar;
+    } catch (error) {
 
-    });
+        modalEliminar.hidden = true;
 
-    guardarCuentas(cuentas);
+        idClienteEliminar = null;
+
+        mostrarNotificacion(error.message);
+
+        return;
+
+    }
 
     mostrarClientes();
 
@@ -476,11 +438,8 @@ const cerrarSesionAdmin = document.getElementById("cerrarSesionAdmin");
 
 cerrarSesionAdmin.addEventListener("click", function() {
 
-    // Eliminar únicamente los datos de la sesión.
-    localStorage.removeItem("usuarioActivo");
-    localStorage.removeItem("nombreUsuarioActivo");
-    localStorage.removeItem("tipoUsuarioActivo");
-    localStorage.removeItem("idUsuarioActivo");
+    // Eliminar los datos de la sesión (favoritos y carrito quedan en la base de datos).
+    MaxoraAPI.cerrarSesion();
 
     // Regresar al inicio de sesión.
     window.location.href = "Login_maxora.html";

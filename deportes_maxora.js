@@ -1,173 +1,24 @@
 
-const productos = [
-    {
-        id: "176",
-        nombre: "Balón de fútbol profesional",
-        precio: 699,
-        imagen: "IMAGENES/balon futbol profesional.jpg"
-    },
-    {
-        id: "177",
-        nombre: "Balón de básquetbol Spalding",
-        precio: 599,
-        imagen: "IMAGENES/balon basquetbol.jpg"
-    },
-    {
-        id: "178",
-        nombre: "Balón de voleibol Molten",
-        precio: 549,
-        imagen: "IMAGENES/valon voleibol.jpg"
-    },
-    {
-        id: "179",
-        nombre: "Guantes para portero",
-        precio: 499,
-        imagen: "IMAGENES/guantes portero.jpg"
-    },
-    {
-        id: "180",
-        nombre: "Tenis deportivos para correr",
-        precio: 1299,
-        imagen: "IMAGENES/tenis para correr.webp"
-    },
-    {
-        id: "181",
-        nombre: "Tenis de básquetbol",
-        precio: 1599,
-        imagen: "IMAGENES/tenis basquetbol.webp"
-    },
-    {
-        id: "182",
-        nombre: "Mancuernas de 5 kg",
-        precio: 699,
-        imagen: "IMAGENES/mancuernas 5kg.webp"
-    },
-    {
-        id: "183",
-        nombre: "Set de mancuernas ajustables",
-        precio: 1899,
-        imagen: "IMAGENES/mancuernas ajustables.jpg"
-    },
-    {
-        id: "184",
-        nombre: "Barra para ejercicios de puerta",
-        precio: 599,
-        imagen: "IMAGENES/barra ejercicios.avif"
-    },
-    {
-        id: "185",
-        nombre: "Tapete para yoga antideslizante",
-        precio: 399,
-        imagen: "IMAGENES/tapete yoga.jpg"
-    },
-    {
-        id: "186",
-        nombre: "Bicicleta estática para ejercicio",
-        precio: 3999,
-        imagen: "IMAGENES/bicicleta estatica.avif"
-    },
-    {
-        id: "187",
-        nombre: "Caminadora eléctrica plegable",
-        precio: 8999,
-        imagen: "IMAGENES/caminadora electrica.avif"
-    },
-    {
-        id: "188",
-        nombre: "Cuerda para saltar profesional",
-        precio: 199,
-        imagen: "IMAGENES/cuerda saltar.avif"
-    },
-    {
-        id: "189",
-        nombre: "Banco de pesas ajustable",
-        precio: 2499,
-        imagen: "IMAGENES/banco pesas.jpg"
-    },
-    {
-        id: "190",
-        nombre: "Discos de peso para gimnasio",
-        precio: 899,
-        imagen: "IMAGENES/discos pesas.jpg"
-    },
-    {
-        id: "191",
-        nombre: "Guantes para gimnasio",
-        precio: 249,
-        imagen: "IMAGENES/guantes gimnasio.webp"
-    },
-    {
-        id: "192",
-        nombre: "Mochila deportiva",
-        precio: 599,
-        imagen: "IMAGENES/mochila deportiva.jpg"
-    },
-    {
-        id: "193",
-        nombre: "Botella deportiva de acero inoxidable",
-        precio: 299,
-        imagen: "IMAGENES/botella deportiva.avif"
-    },
-    {
-        id: "194",
-        nombre: "Rodilleras deportivas",
-        precio: 349,
-        imagen: "IMAGENES/rodilleras deportiva.avif"
-    },
-    {
-        id: "195",
-        nombre: "Set de bandas de resistencia",
-        precio: 399,
-        imagen: "IMAGENES/bandas resistencia.avif"
-    },
-    {
-        id: "196",
-        nombre: "Raqueta de tenis",
-        precio: 1199,
-        imagen: "IMAGENES/raqueta tenis.avif"
-    },
-    {
-        id: "197",
-        nombre: "Set de bádminton",
-        precio: 799,
-        imagen: "IMAGENES/set de badminton.avif"
-    },
-    {
-        id: "198",
-        nombre: "Mesa de ping pong plegable",
-        precio: 4999,
-        imagen: "IMAGENES/mesa ping pong.avif"
-    },
-    {
-        id: "199",
-        nombre: "Patineta skateboard",
-        precio: 899,
-        imagen: "IMAGENES/patineta skateboard.avif"
-    },
-    {
-        id: "200",
-        nombre: "Saco de boxeo con guantes",
-        precio: 1499,
-        imagen: "IMAGENES/saco boxeo.webp"
-    }
-];
+// Productos de la base de datos (api_maxora.js).
+// En la página de administración solo se dibujan los del catálogo;
+// los creados por el administrador se muestran en su propia sección.
+const productos = MaxoraAPI.productosSync({
+    categoria: "Deportes",
+    soloCatalogo: MaxoraAPI.esPaginaAdmin()
+});
 
 // ======================================
 // DESCUENTOS
 // ======================================
 
-const descuentos = {
-    "176": 15,
-    "177": 10,
-    "180": 20,
-    "182": 12,
-    "184": 18,
-    "187": 25,
-    "190": 15,
-    "193": 10,
-    "196": 20,
-    "200": 12
-};
+// Descuentos tomados de la base de datos
+const descuentos = {};
+
+productos.forEach(function(producto) {
+    if (producto.descuento) {
+        descuentos[producto.id] = producto.descuento;
+    }
+});
 
 const CATEGORIA = "Deportes";
 
