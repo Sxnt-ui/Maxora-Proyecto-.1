@@ -13,13 +13,13 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_DB: maxora
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER:-root}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rootroot}
     # Ajustes que leen los scripts SQL (contraseña de la API y secreto de sesiones)
     command: >
       postgres
-      -c app.jwt_secret=${JWT_SECRET}
-      -c app.autenticador_password=${AUTENTICADOR_PASSWORD}
+      -c app.jwt_secret=${JWT_SECRET:-maxora_secreto_de_prueba_jwt_2026_seguro}
+      -c app.autenticador_password=${AUTENTICADOR_PASSWORD:-autenticador123}
     ports:
       - "5432:5432"
     volumes:
@@ -27,7 +27,7 @@ services:
       # Se ejecutan en orden SOLO la primera vez (con el volumen vacío)
       - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER} -d maxora"]
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER:-root} -d maxora"]
       interval: 5s
       timeout: 5s
       retries: 30
@@ -38,10 +38,10 @@ services:
     container_name: maxora_api
     restart: unless-stopped
     environment:
-      PGRST_DB_URI: postgres://autenticador:${AUTENTICADOR_PASSWORD}@db:5432/maxora
+      PGRST_DB_URI: postgres://autenticador:${AUTENTICADOR_PASSWORD:-autenticador123}@db:5432/maxora
       PGRST_DB_SCHEMAS: api
       PGRST_DB_ANON_ROLE: web_anon
-      PGRST_JWT_SECRET: ${JWT_SECRET}
+      PGRST_JWT_SECRET: ${JWT_SECRET:-maxora_secreto_de_prueba_jwt_2026_seguro}
       PGRST_OPENAPI_SERVER_PROXY_URI: http://localhost:3000
     ports:
       - "3000:3000"
@@ -63,7 +63,7 @@ services:
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
       # En modo escritorio el usuario interno es este correo
       PGADMIN_DEFAULT_EMAIL: pgadmin4@pgadmin.org
-      PGADMIN_DEFAULT_PASSWORD: ${POSTGRES_PASSWORD}
+      PGADMIN_DEFAULT_PASSWORD: ${POSTGRES_PASSWORD:-rootroot}
       PGADMIN_LISTEN_PORT: 80
     ports:
       - "127.0.0.1:5050:80"

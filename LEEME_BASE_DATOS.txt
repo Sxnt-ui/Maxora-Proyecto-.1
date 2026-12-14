@@ -9,7 +9,7 @@ No se necesita Node ni otro backend: las páginas siguen siendo HTML + CSS + JS 
 ARCHIVOS
 - docker-compose.yml ........ define los 3 contenedores
 - pgadmin/servers.json ...... registra el servidor MAXORA en pgAdmin
-- .env ...................... contraseñas locales (NO se sube a GitHub). Para otro equipo: copiar .env.example como .env
+- .env ...................... opcional: si no existe se usan los valores de prueba (root / rootroot). Para cambiarlos: copiar .env.example como .env
 - db/init/01_esquema.sql .... tablas, roles y seguridad
 - db/init/02_funciones.sql .. login, perfil y administración de clientes
 - db/init/03_productos.sql .. 8 categorías y 200 productos (generado desde catalogo_maxora.js)
