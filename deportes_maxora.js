@@ -153,6 +153,7 @@ productos.forEach(function(producto) {
 
             <button
                 class="boton-carrito"
+                data-id="${producto.id}"
                 onclick="agregarCarrito('${producto.id}')">
                 🛒 Agregar al carrito
             </button>

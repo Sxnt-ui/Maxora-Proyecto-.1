@@ -568,7 +568,8 @@
         ".agregar-carrito",
         "[data-accion=\"carrito\"]",
         "[data-carrito]",
-        ".boton-agregar-busqueda"
+        ".boton-agregar-busqueda",
+        ".boton-carrito[data-id]"
     ].join(",");
 
     function idDeBoton(boton) {
